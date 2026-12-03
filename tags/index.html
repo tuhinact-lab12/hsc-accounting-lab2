@@ -1,15 +1,6 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HSC হিসাববিজ্ঞান (১ম ও ২য় পত্র) — পূর্ণাঙ্গ ডিজিটাল ল্যাব ও নোটস</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body {
+<!DOCTYPE html><html lang="en-gb"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All tags - accounting-lab</title><meta name="robots" content="noindex, follow"><meta name="generator" content="Publii Open-Source CMS for Static Site"><link rel="alternate" type="application/atom+xml" href="https://voiceofdimla15-stack/hsc-accounting-lab2.git/feed.xml" title="accounting-lab - RSS"><link rel="alternate" type="application/json" href="https://voiceofdimla15-stack/hsc-accounting-lab2.git/feed.json" title="accounting-lab - JSON"><meta property="og:title" content="accounting-lab"><meta property="og:site_name" content="accounting-lab"><meta property="og:description" content=""><meta property="og:url" content="https://voiceofdimla15-stack/hsc-accounting-lab2.git/tags/"><meta property="og:type" content="website"><link rel="stylesheet" href="https://voiceofdimla15-stack/hsc-accounting-lab2.git/assets/css/style.css?v&#x3D;9b02a974ddb182516a41734026b76985"><script type="application/ld+json">{"@context":"http://schema.org","@type":"Organization","name":"accounting-lab","url":"https://voiceofdimla15-stack/hsc-accounting-lab2.git/"}</script><noscript><style>img[loading] {
+                    opacity: 1;
+                }</style></noscript></head><body class="tags-template"><!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HSC হিসাববিজ্ঞান (১ম ও ২য় পত্র) — পূর্ণাঙ্গ ডিজিটাল ল্যাব ও নোটস</title><script src="https://cdn.tailwindcss.com"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style>body {
       font-family: 'Hind Siliguri', sans-serif;
       background-color: #f1f5f9;
     }
@@ -33,146 +24,7 @@
     }
     .animate-fadeIn {
       animation: fadeIn 0.25s ease-out forwards;
-    }
-  </style>
-</head>
-<body class="text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-950">
-
-  <!-- Top Navbar -->
-  <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-lg border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-        </button>
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center font-bold text-slate-950 text-xl shadow-md">
-            ৳
-          </div>
-          <div>
-            <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-none text-white">
-              HSC হিসাববিজ্ঞান <span class="text-emerald-400">ল্যাব</span>
-            </h1>
-            <p class="text-xs text-slate-400 mt-0.5 hidden sm:block">১ম ও ২য় পত্র — ইন্টারঅ্যাক্টিভ ফাংশন ও স্মার্ট নোটস</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Paper Toggle & Search -->
-      <div class="flex items-center gap-2 sm:gap-4">
-        <div class="bg-slate-800 p-1 rounded-xl flex items-center border border-slate-700">
-          <button id="btnPaper1" onclick="switchPaper(1)" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-emerald-500 text-slate-950 shadow">
-            ১ম পত্র (১০ অধ্যায়)
-          </button>
-          <button id="btnPaper2" onclick="switchPaper(2)" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
-            ২য় পত্র (১০ অধ্যায়)
-          </button>
-        </div>
-
-        <div class="relative hidden md:block w-64">
-          <input id="searchInput" type="text" placeholder="অধ্যায় বা সূত্র খুঁজুন..."
-            class="w-full bg-slate-800 text-sm text-white placeholder-slate-400 rounded-xl pl-9 pr-3 py-2 border border-slate-700 focus:outline-none focus:border-emerald-400" />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Layout -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6">
-    
-    <!-- Sidebar (Chapter List) -->
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white shadow-2xl transform -translate-x-full transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:w-80 lg:shadow-sm lg:rounded-2xl lg:border lg:border-slate-200 flex flex-col h-full lg:h-[calc(100vh-6.5rem)] lg:sticky lg:top-20">
-      <div class="p-4 border-b border-slate-100 flex items-center justify-between">
-        <div>
-          <span id="sidebarPaperBadge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-            হিসাববিজ্ঞান ১ম পত্র
-          </span>
-          <h2 class="text-base font-bold text-slate-800 mt-1">অধ্যায় তালিকা</h2>
-        </div>
-        <button id="closeSidebarBtn" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
-          ✕
-        </button>
-      </div>
-
-      <!-- Mobile Search -->
-      <div class="p-3 md:hidden border-b border-slate-100">
-        <input id="mobileSearchInput" type="text" placeholder="অধ্যায় খুঁজুন..."
-          class="w-full bg-slate-100 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-      </div>
-
-      <div id="chapterList" class="flex-1 overflow-y-auto custom-scrollbar p-2.5 space-y-1.5">
-        <!-- Rendered by JS -->
-      </div>
-
-      <div class="p-3.5 bg-slate-50 border-t border-slate-200/80 rounded-b-2xl text-xs text-slate-500 flex items-center justify-between">
-        <span>মোট অধ্যায়: <strong id="totalChaptersCount" class="text-slate-800">১০টি</strong></span>
-        <span class="text-emerald-600 font-semibold">● অটো-সেভ নোট চালু</span>
-      </div>
-    </aside>
-
-    <!-- Backdrop for mobile sidebar -->
-    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden"></div>
-
-    <!-- Main Content Workspace -->
-    <main class="flex-1 min-w-0">
-      <!-- Chapter Header Card -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 mb-5 animate-fadeIn">
-        <div class="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-2 mb-1.5">
-              <span id="activePaperTag" class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-900 text-emerald-400">১ম পত্র</span>
-              <span id="activeChapterNo" class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">অধ্যায় ০১</span>
-            </div>
-            <h2 id="activeChapterTitle" class="text-2xl sm:text-3xl font-bold text-slate-900">হিসাববিজ্ঞান পরিচিতি</h2>
-            <p id="activeChapterDesc" class="text-slate-600 text-sm sm:text-base mt-1">হিসাব সমীকরণ (A = L + OE), লেনদেন শনাক্তকরণ এবং হিসাববিজ্ঞানের মৌলিক ধারণা।</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button onclick="prevChapter()" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm font-medium text-slate-700 transition">
-              ← পূর্ববর্তী
-            </button>
-            <button onclick="nextChapter()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-sm font-medium text-white transition">
-              পরবর্তী →
-            </button>
-          </div>
-        </div>
-
-        <!-- 4 Sub-Tabs Navigation -->
-        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-          <button onclick="switchTab('function')" id="tab-function" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-emerald-600 text-white shadow-sm">
-            <span>🧮</span> অধ্যায় ভিত্তিক ফাংশন / ক্যালকুলেটর
-          </button>
-          <button onclick="switchTab('notes')" id="tab-notes" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
-            <span>📖</span> অধ্যায় ভিত্তিক নোট ও সূত্র
-          </button>
-          <button onclick="switchTab('personal')" id="tab-personal" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
-            <span>📝</span> আমার ব্যক্তিগত নোট
-          </button>
-          <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
-            <span>🎯</span> এমসিকিউ কুইজ
-          </button>
-        </div>
-      </div>
-
-      <!-- Dynamic Tab Content Container -->
-      <div id="tabContentArea" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 min-h-[420px] animate-fadeIn">
-        <!-- Injected dynamically -->
-      </div>
-    </main>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-sm font-medium hidden items-center gap-2">
-    <span class="text-emerald-400">✔</span>
-    <span id="toastMsg">সংরক্ষণ করা হয়েছে!</span>
-  </div>
-
-<script>
-// ==========================================
+    }</style></head><body class="text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-950"><header class="sticky top-0 z-40 bg-slate-900 text-white shadow-lg border-b border-slate-800"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3"><div class="flex items-center gap-3"><button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="flex items-center gap-2.5"><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center font-bold text-slate-950 text-xl shadow-md">৳</div><div><h1 class="text-lg sm:text-xl font-bold tracking-tight leading-none text-white">HSC হিসাববিজ্ঞান <span class="text-emerald-400">ল্যাব</span></h1><p class="text-xs text-slate-400 mt-0.5 hidden sm:block">১ম ও ২য় পত্র — ইন্টারঅ্যাক্টিভ ফাংশন ও স্মার্ট নোটস</p></div></div></div><div class="flex items-center gap-2 sm:gap-4"><div class="bg-slate-800 p-1 rounded-xl flex items-center border border-slate-700"><button id="btnPaper1" onclick="switchPaper(1)" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-emerald-500 text-slate-950 shadow">১ম পত্র (১০ অধ্যায়)</button> <button id="btnPaper2" onclick="switchPaper(2)" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">২য় পত্র (১০ অধ্যায়)</button></div><div class="relative hidden md:block w-64"><input id="searchInput" type="text" placeholder="অধ্যায় বা সূত্র খুঁজুন..." class="w-full bg-slate-800 text-sm text-white placeholder-slate-400 rounded-xl pl-9 pr-3 py-2 border border-slate-700 focus:outline-none focus:border-emerald-400"> <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></div></div></div></header><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6"><aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white shadow-2xl transform -translate-x-full transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:w-80 lg:shadow-sm lg:rounded-2xl lg:border lg:border-slate-200 flex flex-col h-full lg:h-[calc(100vh-6.5rem)] lg:sticky lg:top-20"><div class="p-4 border-b border-slate-100 flex items-center justify-between"><div><span id="sidebarPaperBadge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">হিসাববিজ্ঞান ১ম পত্র</span><h2 class="text-base font-bold text-slate-800 mt-1">অধ্যায় তালিকা</h2></div><button id="closeSidebarBtn" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">✕</button></div><div class="p-3 md:hidden border-b border-slate-100"><input id="mobileSearchInput" type="text" placeholder="অধ্যায় খুঁজুন..." class="w-full bg-slate-100 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"></div><div id="chapterList" class="flex-1 overflow-y-auto custom-scrollbar p-2.5 space-y-1.5"></div><div class="p-3.5 bg-slate-50 border-t border-slate-200/80 rounded-b-2xl text-xs text-slate-500 flex items-center justify-between"><span>মোট অধ্যায়: <strong id="totalChaptersCount" class="text-slate-800">১০টি</strong></span> <span class="text-emerald-600 font-semibold">● অটো-সেভ নোট চালু</span></div></aside><div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden"></div><main class="flex-1 min-w-0"><div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 mb-5 animate-fadeIn"><div class="flex flex-wrap items-start justify-between gap-4"><div><div class="flex items-center gap-2 mb-1.5"><span id="activePaperTag" class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-900 text-emerald-400">১ম পত্র</span> <span id="activeChapterNo" class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">অধ্যায় ০১</span></div><h2 id="activeChapterTitle" class="text-2xl sm:text-3xl font-bold text-slate-900">হিসাববিজ্ঞান পরিচিতি</h2><p id="activeChapterDesc" class="text-slate-600 text-sm sm:text-base mt-1">হিসাব সমীকরণ (A = L + OE), লেনদেন শনাক্তকরণ এবং হিসাববিজ্ঞানের মৌলিক ধারণা।</p></div><div class="flex items-center gap-2"><button onclick="prevChapter()" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm font-medium text-slate-700 transition">← পূর্ববর্তী</button> <button onclick="nextChapter()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-sm font-medium text-white transition">পরবর্তী →</button></div></div><div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2"><button onclick="switchTab('function')" id="tab-function" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-emerald-600 text-white shadow-sm"><span>🧮</span> অধ্যায় ভিত্তিক ফাংশন / ক্যালকুলেটর</button> <button onclick="switchTab('notes')" id="tab-notes" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200"><span>📖</span> অধ্যায় ভিত্তিক নোট ও সূত্র</button> <button onclick="switchTab('personal')" id="tab-personal" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200"><span>📝</span> আমার ব্যক্তিগত নোট</button> <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200"><span>🎯</span> এমসিকিউ কুইজ</button></div></div><div id="tabContentArea" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 min-h-[420px] animate-fadeIn"></div></main></div><div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-sm font-medium hidden items-center gap-2"><span class="text-emerald-400">✔</span> <span id="toastMsg">সংরক্ষণ করা হয়েছে!</span></div><script>// ==========================================
 // DATA STORE: HSC ACCOUNTING PAPER 1 & 2
 // ==========================================
 const chaptersData = {
@@ -815,10 +667,7 @@ function downloadPersonalNote(chapId, title) {
     showToast("ডাউনলোড করার আগে কিছু লিখুন!");
     return;
   }
-  const blob = new Blob([`HSC হিসাববিজ্ঞান নোট - ${title}
-====================================
-
-${text}`], { type: 'text/plain;charset=utf-8' });
+  const blob = new Blob([`HSC হিসাববিজ্ঞান নোট - ${title}\n====================================\n\n${text}`], { type: 'text/plain;charset=utf-8' });
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
   link.download = `${chapId}_note.txt`;
@@ -1580,7 +1429,13 @@ function showToast(msg) {
     t.classList.add('hidden');
     t.classList.remove('flex');
   }, 2800);
-}
-</script>
-</body>
-</html>
+}</script></body></html><header class="top js-header"><a class="logo" href="https://voiceofdimla15-stack/hsc-accounting-lab2.git/">accounting-lab</a></header><main class="page page--tags"><div class="hero hero--noimage"><header class="hero__content"><div class="wrapper"><h1>Tags</h1><p class="page__desc">Collection of all 0 tags</p></div></header></div><div class="wrapper"><ul class="feed feed--grid"></ul></div></main><footer class="footer"><div class="wrapper"><div class="footer__copyright">Powered by Publii</div><button id="backToTop" class="footer__bttop" aria-label="Back to top" title="Back to top"><svg width="20" height="20"><use xlink:href="https://voiceofdimla15-stack/hsc-accounting-lab2.git/assets/svg/svg-map.svg#toparrow"/></svg></button></div></footer><script defer="defer" src="https://voiceofdimla15-stack/hsc-accounting-lab2.git/assets/js/scripts.min.js?v&#x3D;548663b90e1600fd2c2dd54433d04b71"></script><script>window.publiiThemeMenuConfig={mobileMenuMode:'sidebar',animationSpeed:300,submenuWidth: 'auto',doubleClickTime:500,mobileMenuExpandableSubmenus:true,relatedContainerForOverlayMenuSelector:'.top'};</script><script>var images = document.querySelectorAll('img[loading]');
+        for (var i = 0; i < images.length; i++) {
+            if (images[i].complete) {
+                images[i].classList.add('is-loaded');
+            } else {
+                images[i].addEventListener('load', function () {
+                    this.classList.add('is-loaded');
+                }, false);
+            }
+        }</script></body></html>

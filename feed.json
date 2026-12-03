@@ -1,0 +1,13 @@
+{
+    "version": "https://jsonfeed.org/version/1",
+    "title": "accounting-lab",
+    "description": "",
+    "home_page_url": "https://voiceofdimla15-stack/hsc-accounting-lab2.git",
+    "feed_url": "https://voiceofdimla15-stack/hsc-accounting-lab2.git/feed.json",
+    "user_comment": "",
+    "author": {
+        "name": "Tuhin"
+    },
+    "items": [
+    ]
+}

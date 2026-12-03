@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://voiceofdimla15-stack/hsc-accounting-lab2.git/sitemap.xml
