@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HSC হিসাববিজ্ঞান (১ম ও ২য় পত্র) — পূর্ণাঙ্গ ডিজিটাল ল্যাব ও নোটস</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-lg border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center font-bold text-slate-950 text-xl shadow-md">
+            ৳
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-none text-white">
+              HSC হিসাববিজ্ঞান <span class="text-emerald-400">ল্যাব</span>
+            </h1>
+            <p class="text-xs text-slate-400 mt-0.5 hidden sm:block">১ম ও ২য় পত্র — ইন্টারঅ্যাক্টিভ ফাংশন ও স্মার্ট নোটস</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paper Toggle & Search -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <div class="bg-slate-800 p-1 rounded-xl flex items-center border border-slate-700">
+          <button id="btnPaper1" onclick="switchPaper(1)" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-emerald-500 text-slate-950 shadow">
+            ১ম পত্র (১০ অধ্যায়)
+          </button>
+          <button id="btnPaper2" onclick="switchPaper(2)" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
+            ২য় পত্র (১০ অধ্যায়)
+          </button>
+        </div>
+
+        <div class="relative hidden md:block w-64">
+          <input id="searchInput" type="text" placeholder="অধ্যায় বা সূত্র খুঁজুন..."
+            class="w-full bg-slate-800 text-sm text-white placeholder-slate-400 rounded-xl pl-9 pr-3 py-2 border border-slate-700 focus:outline-none focus:border-emerald-400" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6">
+    
+    <!-- Sidebar (Chapter List) -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white shadow-2xl transform -translate-x-full transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:w-80 lg:shadow-sm lg:rounded-2xl lg:border lg:border-slate-200 flex flex-col h-full lg:h-[calc(100vh-6.5rem)] lg:sticky lg:top-20">
+      <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <span id="sidebarPaperBadge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+            হিসাববিজ্ঞান ১ম পত্র
+          </span>
+          <h2 class="text-base font-bold text-slate-800 mt-1">অধ্যায় তালিকা</h2>
+        </div>
+        <button id="closeSidebarBtn" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+          ✕
+        </button>
+      </div>
+
+      <!-- Mobile Search -->
+      <div class="p-3 md:hidden border-b border-slate-100">
+        <input id="mobileSearchInput" type="text" placeholder="অধ্যায় খুঁজুন..."
+          class="w-full bg-slate-100 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      </div>
+
+      <div id="chapterList" class="flex-1 overflow-y-auto custom-scrollbar p-2.5 space-y-1.5">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="p-3.5 bg-slate-50 border-t border-slate-200/80 rounded-b-2xl text-xs text-slate-500 flex items-center justify-between">
+        <span>মোট অধ্যায়: <strong id="totalChaptersCount" class="text-slate-800">১০টি</strong></span>
+        <span class="text-emerald-600 font-semibold">● অটো-সেভ নোট চালু</span>
+      </div>
+    </aside>
+
+    <!-- Backdrop for mobile sidebar -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden"></div>
+
+    <!-- Main Content Workspace -->
+    <main class="flex-1 min-w-0">
+      <!-- Chapter Header Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 mb-5 animate-fadeIn">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1.5">
+              <span id="activePaperTag" class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-900 text-emerald-400">১ম পত্র</span>
+              <span id="activeChapterNo" class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">অধ্যায় ০১</span>
+            </div>
+            <h2 id="activeChapterTitle" class="text-2xl sm:text-3xl font-bold text-slate-900">হিসাববিজ্ঞান পরিচিতি</h2>
+            <p id="activeChapterDesc" class="text-slate-600 text-sm sm:text-base mt-1">হিসাব সমীকরণ (A = L + OE), লেনদেন শনাক্তকরণ এবং হিসাববিজ্ঞানের মৌলিক ধারণা।</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="prevChapter()" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm font-medium text-slate-700 transition">
+              ← পূর্ববর্তী
+            </button>
+            <button onclick="nextChapter()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-sm font-medium text-white transition">
+              পরবর্তী →
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Sub-Tabs Navigation -->
+        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+          <button onclick="switchTab('function')" id="tab-function" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-emerald-600 text-white shadow-sm">
+            <span>🧮</span> অধ্যায় ভিত্তিক ফাংশন / ক্যালকুলেটর
+          </button>
+          <button onclick="switchTab('notes')" id="tab-notes" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+            <span>📖</span> অধ্যায় ভিত্তিক নোট ও সূত্র
+          </button>
+          <button onclick="switchTab('personal')" id="tab-personal" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+            <span>📝</span> আমার ব্যক্তিগত নোট
+          </button>
+          <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+            <span>🎯</span> এমসিকিউ কুইজ
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Tab Content Container -->
+      <div id="tabContentArea" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 min-h-[420px] animate-fadeIn">
+        <!-- Injected dynamically -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-sm font-medium hidden items-center gap-2">
+    <span class="text-emerald-400">✔</span>
+    <span id="toastMsg">সংরক্ষণ করা হয়েছে!</span>
+  </div>
+
+<script>
+// ==========================================
+// DATA STORE: HSC ACCOUNTING PAPER 1 & 2
+// ==========================================
+const chaptersData = {
+  1: [
+    {
+      id: "p1c1",
+      no: "অধ্যায় ০১",
+      title: "হিসাববিজ্ঞান পরিচিতি",
+      desc: "হিসাব সমীকরণ (A = L + OE), লেনদেনের প্রভাব এবং মৌলিক উপাদান বিশ্লেষণ।",
+      toolTitle: "ইন্টারঅ্যাক্টিভ হিসাব সমীকরণ সিমুলেটর (A = L + OE)",
+      notes: [
+        { heading: "মৌলিক হিসাব সমীকরণ", content: "Assets (সম্পদ) = Liabilities (দায়) + Owner's Equity (মালিকানাস্বত্ব)। বর্ধিত রূপ: A = L + (C + R - E - D)।" },
+        { heading: "লেনদেনের বৈশিষ্ট্য", content: "অর্থের অঙ্কে পরিমাপযোগ্য হতে হবে, আর্থিক অবস্থার পরিবর্তন ঘটাতে হবে এবং দ্বৈত সত্তা (ডেবিট ও ক্রেডিট) থাকতে হবে।" },
+        { heading: "হিসাববিজ্ঞানের জনক", content: "লুকা প্যাসিওলি (Luca Pacioli), ১৪৯৪ সালে 'Summa de Arithmetica' গ্রন্থে দুতরফা দাখিলা পদ্ধতির মূলনীতি প্রকাশ করেন।" }
+      ],
+      formulas: [
+        "সম্পদ (A) = দায় (L) + মালিকানাস্বত্ব (OE)",
+        "মালিকানাস্বত্ব (OE) = মূলধন (C) + আয় (R) - ব্যয় (E) - উত্তোলন (D)",
+        "নিট আয় = মোট আয় (R) - মোট ব্যয় (E)"
+      ],
+      quiz: [
+        { q: "হিসাব সমীকরণের বর্ধিত রূপ কোনটি?", opts: ["A = L + C + R - E - D", "A = L + C - R + E + D", "A + L = C + R", "A = L + OE + D"], ans: 0 },
+        { q: "নগদে আসবাবপত্র ক্রয় করলে হিসাব সমীকরণে কী প্রভাব পড়ে?", opts: ["সম্পদ বাড়ে ও দায় বাড়ে", "একটি সম্পদ বাড়ে ও অপর সম্পদ কমে", "মালিকানাস্বত্ব কমে", "দায় কমে"], ans: 1 }
+      ]
+    },
+    {
+      id: "p1c2",
+      no: "অধ্যায় ০২",
+      title: "হিসাবের বইসমূহ",
+      desc: "জাবেদা, খতিয়ান, নগদান বই এবং হিসাবের ডেবিট-ক্রেডিট নির্ণয়ের আধুনিক নিয়ম।",
+      toolTitle: "আধুনিক পদ্ধতিতে ডেবিট-ক্রেডিট নির্ণায়ক ও জাবেদা সহায়ক",
+      notes: [
+        { heading: "আধুনিক পদ্ধতিতে হিসাব ৫ প্রকার", content: "১. সম্পদ (Asset), ২. দায় (Liability), ৩. মালিকানাস্বত্ব (Owner's Equity), ৪. আয় (Revenue), ৫. ব্যয় (Expense)।" },
+        { heading: "ডেবিট-ক্রেডিট সূত্র (AD-ELR)", content: "সম্পদ (A) ও ব্যয় (E) বৃদ্ধি পেলে ডেবিট, হ্রাস পেলে ক্রেডিট। দায় (L), মালিকানাস্বত্ব (OE) ও আয় (R) বৃদ্ধি পেলে ক্রেডিট, হ্রাস পেলে ডেবিট।" },
+        { heading: "নগদান বইয়ের কন্ট্রা এন্ট্রি (C)", content: "ব্যাংকে নগদ জমা দেওয়া হলে এবং অফিসের প্রয়োজনে ব্যাংক থেকে নগদ উত্তোলন করা হলে কন্ট্রা এন্ট্রি হয়।" }
+      ],
+      formulas: [
+        "সম্পদ ও ব্যয়: বৃদ্ধি (+) = ডেবিট | হ্রাস (-) = ক্রেডিট",
+        "দায়, আয় ও মূলধন: বৃদ্ধি (+) = ক্রেডিট | হ্রাস (-) = ডেবিট"
+      ],
+      quiz: [
+        { q: "ব্যাংক থেকে অফিসের প্রয়োজনে উত্তোলন করলে কোনটি হবে?", opts: ["সাধারণ জাবেদা", "কন্ট্রা এন্ট্রি", "বিপরীত দাখিলা", "সমন্বয় দাখিলা"], ans: 1 },
+        { q: "অনুপার্জিত আয় কোন জাতীয় হিসাব?", opts: ["সম্পদ", "আয়", "দায়", "ব্যয়"], ans: 2 }
+      ]
+    },
+    {
+      id: "p1c3",
+      no: "অধ্যায় ০৩",
+      title: "ব্যাংক সমন্বয় বিবরণী",
+      desc: "নগদান বই ও ব্যাংক বিবরণীর গরমিলের কারণ ও একক জের পদ্ধতিতে ব্যাংক সমন্বয়।",
+      toolTitle: "ব্যাংক সমন্বয় বিবরণী ক্যালকুলেটর (একক জের পদ্ধতি)",
+      notes: [
+        { heading: "গড়মিলের প্রধান কারণসমূহ", content: "১. ইস্যুকৃত চেক ব্যাংকে উপস্থাপিত না হওয়া, ২. আদায়ের জন্য জমাকৃত চেক আদায় না হওয়া, ৩. ব্যাংক কর্তৃক মঞ্জুরকৃত সুদ ও ধার্যকৃত চার্জ, ৪. ব্যাংক কর্তৃক সরাসরি আদায় বা পরিশোধ।" },
+        { heading: "নগদান বই অনুযায়ী ব্যাংক জমার উদ্বৃত্ত হলে", content: "যেসব কারণে ব্যাংক ব্যালেন্স বেড়েছে তা যোগ (+) হবে এবং যেসব কারণে ব্যাংক ব্যালেন্স কমেছে তা বিয়োগ (-) হবে।" }
+      ],
+      formulas: [
+        "সমন্বিত জের = নগদান বইয়ের জের + (ইস্যুকৃত চেক যা উপস্থাপিত হয়নি + ব্যাংক সুদ + সরাসরি আদায়) - (জমাকৃত চেক যা আদায় হয়নি + ব্যাংক চার্জ)"
+      ],
+      quiz: [
+        { q: "ইস্যুকৃত চেক ব্যাংকে উপস্থাপিত না হলে নগদান বইয়ের উদ্বৃত্তের সাথে কী করতে হয়?", opts: ["বিয়োগ", "যোগ", "গুণ", "কোনোটিই নয়"], ans: 1 },
+        { q: "ব্যাংক সমন্বয় বিবরণী কে প্রস্তুত করেন?", opts: ["ব্যাংক কর্তৃপক্ষ", "আমানতকারী / ব্যবসায় প্রতিষ্ঠান", "সরকার", "নিরীক্ষক"], ans: 1 }
+      ]
+    },
+    {
+      id: "p1c4",
+      no: "অধ্যায় ০৪",
+      title: "রেওয়ামিল",
+      desc: "হিসাবের গাণিতিক শুদ্ধতা যাচাই, রেওয়ামিলে অন্তর্ভুক্ত না হওয়া দফা এবং অনিশ্চিত হিসাব।",
+      toolTitle: "রেওয়ামিল ও অনিশ্চিত হিসাব পরীক্ষক (Trial Balance Checker)",
+      notes: [
+        { heading: "রেওয়ামিলে আসে না যেসব দফা", content: "১. প্রারম্ভিক হাতে নগদ ও প্রারম্ভিক ব্যাংক জমা, ২. সমাপনী মজুদ পণ্য (সমন্বিত ক্রয় থাকলে প্রারম্ভিক মজুদ আসে না, সমাপনী মজুদ আসে), ৩. সম্ভাব্য সম্পদ ও সম্ভাব্য দায়।" },
+        { heading: "অনিশ্চিত হিসাব (Suspense Account)", content: "রেওয়ামিলের উভয় দিক না মিললে সাময়িকভাবে যে হিসাব খুলে দু'দিক মেলানো হয় তাকে অনিশ্চিত হিসাব বলে।" }
+      ],
+      formulas: [
+        "সমন্বিত ক্রয় = প্রারম্ভিক মজুদ + নিট ক্রয় - সমাপনী মজুদ",
+        "রেওয়ামিলের ডেবিট যোগফল = রেওয়ামিলের ক্রেডিট যোগফল"
+      ],
+      quiz: [
+        { q: "সাধারণত কোনটি রেওয়ামিলে অন্তর্ভুক্ত হয় না?", opts: ["প্রারম্ভিক মজুদ", "সমাপনী মজুদ", "বিক্রয়", "মূলধন"], ans: 1 },
+        { q: "সমন্বিত ক্রয় রেওয়ামিলে থাকলে কোনটি রেওয়ামিলে বসবে?", opts: ["প্রারম্ভিক মজুদ", "সমাপনী মজুদ", "উভয়ই", "কোনোটিই নয়"], ans: 1 }
+      ]
+    },
+    {
+      id: "p1c5",
+      no: "অধ্যায় ০৫",
+      title: "হিসাববিজ্ঞানের নীতিমালা",
+      desc: "GAAP, হিসাববিজ্ঞান ধারণা (Concepts) ও প্রথাসমূহ (Conventions)।",
+      toolTitle: "GAAP ধারণা ও নীতিমালা শনাক্তকরণ টুল",
+      notes: [
+        { heading: "গুরুত্বপূর্ণ ধারণাসমূহ", content: "ব্যবসায়িক সত্তা ধারণা (মালিক ও ব্যবসায় আলাদা), চলমান প্রতিষ্ঠান ধারণা (ব্যবসায় অনির্দিষ্টকাল চলবে), বকেয়া ধারণা (আয় অর্জিত হলে ও ব্যয় সংঘটিত হলে লিপিবদ্ধকরণ)।" },
+        { heading: "গুরুত্বপূর্ণ প্রথাসমূহ", content: "রক্ষণশীলতার নীতি (সম্ভাব্য ক্ষতি হিসাবভুক্ত করা কিন্তু সম্ভাব্য লাভ হিসাবভুক্ত না করা), সামঞ্জস্যতা নীতি, পূর্ণ প্রকাশ নীতি।" }
+      ],
+      formulas: [
+        "সমাপনী মজুদ মূল্যায়ন = ক্রয়মূল্য ও বাজারমূল্যের মধ্যে যেটি কম (রক্ষণশীলতার নীতি)"
+      ],
+      quiz: [
+        { q: "মালিকের ব্যক্তিগত খরচ কারবারে দেখানো হয় না কোন ধারণার কারণে?", opts: ["চলমান প্রতিষ্ঠান", "ব্যবসায়িক সত্তা", "আর্থিক একক", "সামঞ্জস্যতা"], ans: 1 },
+        { q: "কুঋণ সঞ্চিতি রাখা হয় কোন নীতি অনুযায়ী?", opts: ["পূর্ণ প্রকাশ", "রক্ষণশীলতা", "বস্তুনিষ্ঠতা", "ঐতিহাসিক ব্যয়"], ans: 1 }
+      ]
+    },
+    {
+      id: "p1c6",
+      no: "অধ্যায় ০৬",
+      title: "প্রাপ্য হিসাবসমূহের হিসাবরক্ষণ",
+      desc: "অনাদায়ী পাওনা, অনাদায়ী পাওনা সঞ্চিতি এবং প্রাপ্য বিলের হিসাবরক্ষণ।",
+      toolTitle: "অনাদায়ী পাওনা ও সঞ্চিতি ক্যালকুলেটর",
+      notes: [
+        { heading: "অনাদায়ী পাওনা খরচ নির্ণয়", content: "পুরাতন অনাদায়ী পাওনা + নতুন অনাদায়ী পাওনা + নতুন অনাদায়ী পাওনা সঞ্চিতি - পুরাতন অনাদায়ী পাওনা সঞ্চিতি।" },
+        { heading: "নিট প্রাপ্য হিসাব", content: "রেওয়ামিলের প্রাপ্য হিসাব থেকে অলিখিত অনাদায়ী পাওনা ও নতুন সঞ্চিতি বাদ দিলে নিট প্রাপ্য হিসাব পাওয়া যায়।" }
+      ],
+      formulas: [
+        "অনাদায়ী পাওনা খরচ = লিখিত কুঋণ + অলিখিত কুঋণ + নতুন সঞ্চিতি - পুরাতন সঞ্চিতি",
+        "নতুন সঞ্চিতি = (প্রাপ্য হিসাব - অলিখিত কুঋণ) × সঞ্চিতির হার %"
+      ],
+      quiz: [
+        { q: "নতুন অনাদায়ী পাওনা সঞ্চিতি কিসের ওপর ধরা হয়?", opts: ["মোট বিক্রয়", "নিট প্রাপ্য হিসাব", "প্রদেয় হিসাব", "নগদ বিক্রয়"], ans: 1 }
+      ]
+    },
+    {
+      id: "p1c7",
+      no: "অধ্যায় ০৭",
+      title: "কার্যপত্র (Worksheet)",
+      desc: "১০ কলাম বিশিষ্ট কার্যপত্রের সমন্বয়, সমন্বিত রেওয়ামিল, আয় বিবরণী ও আর্থিক অবস্থার বিবরণী।",
+      toolTitle: "কার্যপত্র (Worksheet) কলাম ও নিট লাভ-ক্ষতি পরীক্ষক",
+      notes: [
+        { heading: "১০ কলাম কার্যপত্রের ধাপসমূহ", content: "১. রেওয়ামিল (২ কলাম), ২. সমন্বয় (২ কলাম), ৩. সমন্বিত রেওয়ামিল (২ কলাম), ৪. আয় বিবরণী (২ কলাম), ৫. আর্থিক অবস্থার বিবরণী (২ কলাম)।" },
+        { heading: "নিট লাভ ও নিট ক্ষতির অবস্থান", content: "আয় বিবরণীর ক্রেডিট যোগফল বড় হলে নিট লাভ হয় (আয় বিবরণীর ডেবিটে ও আর্থিক অবস্থার ক্রেডিটে বসে)।" }
+      ],
+      formulas: [
+        "সমন্বিত রেওয়ামিল = রেওয়ামিল ± সমন্বয়",
+        "নিট লাভ = আয় বিবরণীর ক্রেডিট যোগফল - আয় বিবরণীর ডেবিট যোগফল"
+      ],
+      quiz: [
+        { q: "কার্যপত্র প্রস্তুত করা হিসাব চক্রের কোন ধরনের ধাপ?", opts: ["বাধ্যতামূলক", "ঐচ্ছিক", "আইনগত", "চূড়ান্ত"], ans: 1 }
+      ]
+    },
+    {
+      id: "p1c8",
+      no: "অধ্যায় ০৮",
+      title: "দৃশ্যমান ও অদৃশ্যমান সম্পদের হিসাবরক্ষণ",
+      desc: "অবচয় নির্ণয়ের সরলরৈখিক ও ক্রমহ্রাসমান জের পদ্ধতি এবং সম্পত্তি বিক্রয়জনিত লাভ-ক্ষতি।",
+      toolTitle: "অবচয় (Depreciation) ক্যালকুলেটর (সরলরৈখিক ও ক্রমহ্রাসমান)",
+      notes: [
+        { heading: "সরলরৈখিক পদ্ধতি (Straight Line)", content: "প্রতি বছর সমান পরিমাণ অবচয় ধার্য করা হয়। সূত্র: (সম্পত্তির মোট ক্রয়মূল্য - ভগ্নাবশেষ মূল্য) ÷ আনুমানিক আয়ুষ্কাল।" },
+        { heading: "ক্রমহ্রাসমান জের পদ্ধতি (Reducing Balance)", content: "প্রতি বছর সম্পত্তির বহিমূল্যের (Book Value) ওপর নির্দিষ্ট হারে অবচয় ধরা হয়। এক্ষেত্রে ভগ্নাবশেষ মূল্য বাদ দেওয়া হয় না।" }
+      ],
+      formulas: [
+        "বার্ষিক অবচয় (সরলরৈখিক) = (ক্রয়মূল্য - ভগ্নাবশেষ মূল্য) ÷ আয়ুষ্কাল",
+        "বহিমূল্য (Book Value) = ক্রয়মূল্য - পুঞ্জীভূত অবচয়",
+        "বিক্রয়জনিত লাভ/ক্ষতি = বিক্রয়মূল্য - বিক্রয়কালীন বহিমূল্য"
+      ],
+      quiz: [
+        { q: "কোন পদ্ধতিতে অবচয় নির্ণয়ে ভগ্নাবশেষ মূল্য বিবেচনা করা হয় না?", opts: ["সরলরৈখিক", "ক্রমহ্রাসমান জের", "উৎপাদন একক", "বর্ষসংখ্যা সমষ্টি"], ans: 1 }
+      ]
+    },
+    {
+      id: "p1c9",
+      no: "অধ্যায় ০৯",
+      title: "আর্থিক বিবরণী",
+      desc: "বিশদ আয় বিবরণী, মালিকানাস্বত্ব বিবরণী এবং আর্থিক অবস্থার বিবরণী প্রস্তুতকরণ।",
+      toolTitle: "বিশদ আয় বিবরণী (মোট লাভ ও নিট লাভ) ক্যালকুলেটর",
+      notes: [
+        { heading: "মোট লাভ (Gross Profit)", content: "নিট বিক্রয় থেকে বিক্রীত পণ্যের ব্যয় বাদ দিলে মোট লাভ পাওয়া যায়।" },
+        { heading: "বিক্রীত পণ্যের ব্যয় (COGS)", content: "প্রারম্ভিক মজুদ + নিট ক্রয় + ক্রয় সংক্রান্ত প্রত্যক্ষ খরচ (যেমন: ক্রয় পরিবহন, মজুরি, আমদানি শুল্ক) - সমাপনী মজুদ।" }
+      ],
+      formulas: [
+        "মোট লাভ = নিট বিক্রয় - বিক্রীত পণ্যের ব্যয়",
+        "পরিচালন মুনাফা = মোট লাভ - পরিচালন ব্যয়",
+        "নিট মুনাফা = পরিচালন মুনাফা + অপরিচালন আয় - অপরিচালন ব্যয়"
+      ],
+      quiz: [
+        { q: "বিক্রয় পরিবহন কোন ধরনের ব্যয়?", opts: ["প্রত্যক্ষ ব্যয়", "পরিচালন ব্যয়", "অপরিচালন ব্যয়", "মূলধন জাতীয় ব্যয়"], ans: 1 }
+      ]
+    },
+    {
+      id: "p1c10",
+      no: "অধ্যায় ১০",
+      title: "একতরফা দাখিলা পদ্ধতি",
+      desc: "অসম্পূর্ণ হিসাব থেকে প্রারম্ভিক ও সমাপনী মূলধন নির্ণয় এবং লাভ-ক্ষতি বিবরণী।",
+      toolTitle: "একতরফা দাখিলা লাভ-ক্ষতি ও মূলধন ক্যালকুলেটর",
+      notes: [
+        { heading: "মূলধন নির্ণয় (বৈষয়িক বিবরণী)", content: "নির্দিষ্ট তারিখের মোট সম্পদ থেকে মোট দায় বাদ দিলে ওই তারিখের মূলধন পাওয়া যায়।" },
+        { heading: "লাভ-ক্ষতি নির্ণয়", content: "(সমাপনী মূলধন + উত্তোলন) - (প্রারম্ভিক মূলধন + অতিরিক্ত মূলধন) = নিট লাভ।" }
+      ],
+      formulas: [
+        "মূলধন = মোট সম্পদ - মোট দায়",
+        "নিট লাভ = (সমাপনী মূলধন + উত্তোলন) - (প্রারম্ভিক মূলধন + অতিরিক্ত মূলধন)"
+      ],
+      quiz: [
+        { q: "একতরফা দাখিলা পদ্ধতিতে মূলধন নির্ণয়ের বিবরণীকে কী বলে?", opts: ["উদ্বৃত্তপত্র", "বৈষয়িক বিবরণী", "আয় বিবরণী", "নগদান বিবরণী"], ans: 1 }
+      ]
+    }
+  ],
+  2: [
+    {
+      id: "p2c1",
+      no: "অধ্যায় ০১",
+      title: "অব্যবসায়ী প্রতিষ্ঠানের হিসাব",
+      desc: "প্রাপ্তি ও প্রদান হিসাব, আয়-ব্যয় হিসাব এবং মূলধন তহবিল নির্ণয়।",
+      toolTitle: "অব্যবসায়ী প্রতিষ্ঠানের চাঁদা আয় ও মূলধন তহবিল ক্যালকুলেটর",
+      notes: [
+        { heading: "প্রাপ্তি ও প্রদান হিসাব বনাম আয়-ব্যয় হিসাব", content: "প্রাপ্তি ও প্রদান হিসাব হলো নগদান বইয়ের সারসংক্ষেপ (মূলধন ও মুনাফা উভয় জাতীয় দফা আসে)। আয়-ব্যয় হিসাবে কেবল চলতি বছরের মুনাফা জাতীয় আয় ও ব্যয় আসে।" },
+        { heading: "চাঁদা বাবদ আয় নির্ণয়", content: "চলতি বছরে প্রাপ্ত চাঁদা + চলতি বছরের বকেয়া চাঁদা + বিগত বছরের অগ্রিম চাঁদা - বিগত বছরের বকেয়া চাঁদা - চলতি বছরের অগ্রিম চাঁদা।" }
+      ],
+      formulas: [
+        "প্রারম্ভিক মূলধন তহবিল = প্রারম্ভিক মোট সম্পদ - প্রারম্ভিক মোট দায়",
+        "ব্যয়াতিরিক্ত আয় = মোট মুনাফা জাতীয় আয় - মোট মুনাফা জাতীয় ব্যয়"
+      ],
+      quiz: [
+        { q: "অব্যবসায়ী প্রতিষ্ঠানের নিট লাভকে কী বলা হয়?", opts: ["নিট মুনাফা", "ব্যয়াতিরিক্ত আয়", "আয়াতিরিক্ত ব্যয়", "মূলধন তহবিল"], ans: 1 }
+      ]
+    },
+    {
+      id: "p2c2",
+      no: "অধ্যায় ০২",
+      title: "অংশীদারি ব্যবসায়ের হিসাব",
+      desc: "লাভ-ক্ষতি আবণ্টন হিসাব, উত্তোলনের সুদ এবং মূলধনের সুদ নির্ণয়।",
+      toolTitle: "অংশীদারদের উত্তোলনের সুদ ও লাভ বণ্টন ক্যালকুলেটর",
+      notes: [
+        { heading: "চুক্তির অবর্তমানে নিয়মাবলি (১৯৩২ সালের আইন)", content: "১. লাভ-ক্ষতি সমান হারে বণ্টিত হবে, ২. মূলধন ও উত্তোলনের ওপর কোনো সুদ ধার্য হবে না, ৩. অংশীদারের ঋণের ওপর ৬% হারে সুদ দিতে হবে।" },
+        { heading: "উত্তোলনের সুদের গড় সময়", content: "প্রতি মাসের শুরুতে = ৬.৫ মাস, প্রতি মাসের মাঝামাঝি = ৬ মাস, প্রতি মাসের শেষে = ৫.৫ মাস।" }
+      ],
+      formulas: [
+        "প্রতি মাসের শুরুতে উত্তোলনের সুদ = মাসিক উত্তোলন × সুদের হার × ৬.৫",
+        "প্রতি মাসের মাঝামাঝি = মাসিক উত্তোলন × সুদের হার × ৬",
+        "প্রতি মাসের শেষে = মাসিক উত্তোলন × সুদের হার × ৫.৫"
+      ],
+      quiz: [
+        { q: "অংশীদারি চুক্তির অবর্তমানে অংশীদারের ঋণের ওপর কত % সুদ দিতে হয়?", opts: ["৫%", "৬%", "৮%", "১০%"], ans: 1 }
+      ]
+    },
+    {
+      id: "p2c3",
+      no: "অধ্যায় ০৩",
+      title: "নগদ প্রবাহ বিবরণী",
+      desc: "পরিচালন, বিনিয়োগ ও অর্থায়ন কার্যক্রম হতে নিট নগদ প্রবাহ নির্ণয়।",
+      toolTitle: "নগদ প্রবাহ বিবরণী (Cash Flow Statement) ক্যালকুলেটর",
+      notes: [
+        { heading: "নগদ প্রবাহের ৩টি খাত", content: "১. পরিচালন কার্যক্রম (Operating), ২. বিনিয়োগ কার্যক্রম (Investing - স্থায়ী সম্পদ ক্রয়/বিক্রয়), ৩. অর্থায়ন কার্যক্রম (Financing - শেয়ার/ঋণ ইস্যু ও লভ্যাংশ প্রদান)।" },
+        { heading: "পরোক্ষ পদ্ধতি (Indirect Method)", content: "নিট মুনাফার সাথে অনগদ ব্যয় (অবচয়) যোগ এবং চলতি সম্পদ বৃদ্ধি বিয়োগ ও চলতি দায় বৃদ্ধি যোগ করা হয়।" }
+      ],
+      formulas: [
+        "নিট নগদ বৃদ্ধি/হ্রাস = পরিচালন প্রবাহ + বিনিয়োগ প্রবাহ + অর্থায়ন প্রবাহ",
+        "সমাপনী নগদ জের = প্রারম্ভিক নগদ জের + নিট নগদ বৃদ্ধি/হ্রাস"
+      ],
+      quiz: [
+        { q: "স্থায়ী সম্পত্তি ক্রয় নগদ প্রবাহ বিবরণীর কোন কার্যক্রমে অন্তর্ভুক্ত হয়?", opts: ["পরিচালন", "বিনিয়োগ", "অর্থায়ন", "কোনোটিই নয়"], ans: 1 }
+      ]
+    },
+    {
+      id: "p2c4",
+      no: "অধ্যায় ০৪",
+      title: "যৌথ মূলধনী কোম্পানির মূলধন",
+      desc: "সমহার, অধিহার ও অবহারে শেয়ার ইস্যু, আবেদন ও ব্যাংক হিসাব।",
+      toolTitle: "শেয়ার ইস্যু ও ব্যাংক জের ক্যালকুলেটর",
+      notes: [
+        { heading: "শেয়ার ইস্যুর ধরন", content: "সমহার (লিখিত মূল্যে), অধিহার (লিখিত মূল্যের চেয়ে বেশি দামে — শেয়ার অধিহার ক্রেডিট হয়), অবহার (লিখিত মূল্যের চেয়ে কম দামে — সর্বোচ্চ ১০% অবহার দেওয়া যায়)।" },
+        { heading: "অবলেখকের কমিশন", content: "ইস্যুকৃত শেয়ার বিক্রির নিশ্চয়তা দেওয়ার বিনিময়ে অবলেখককে প্রদত্ত কমিশন একটি অসমন্বিত ব্যয়।" }
+      ],
+      formulas: [
+        "মোট ব্যাংক জমা = বিলি কৃত শেয়ার সংখ্যা × প্রতি শেয়ার ইস্যু মূল্য",
+        "শেয়ার অধিহার = বিলি কৃত শেয়ার সংখ্যা × প্রতি শেয়ারে অধিহার"
+      ],
+      quiz: [
+        { q: "১৯৯৪ সালের কোম্পানি আইন অনুযায়ী সর্বোচ্চ কত % অবহারে শেয়ার ইস্যু করা যায়?", opts: ["৫%", "১০%", "১৫%", "২০%"], ans: 1 }
+      ]
+    },
+    {
+      id: "p2c5",
+      no: "অধ্যায় ০৫",
+      title: "যৌথ মূলধনী কোম্পানির আর্থিক বিবরণী",
+      desc: "কোম্পানি আইন ১৯৯৪ অনুযায়ী বিশদ আয় বিবরণী, রক্ষিত আয় বিবরণী ও আর্থিক অবস্থার বিবরণী।",
+      toolTitle: "কোম্পানির লভ্যাংশ ও সংরক্ষিত আয় (Retained Earnings) ক্যালকুলেটর",
+      notes: [
+        { heading: "লভ্যাংশ ধার্যের নিয়ম", content: "অন্তর্বর্তীকালীন ও প্রস্তাবিত লভ্যাংশ সবসময় আদায়কৃত মূলধনের (Paid-up Capital) ওপর ধার্য করা হয়।" },
+        { heading: "সংরক্ষিত আয় বিবরণী", content: "বিগত বছরের সংরক্ষিত আয় + চলতি বছরের নিট লাভ - অন্তর্বর্তীকালীন লভ্যাংশ - প্রস্তাবিত লভ্যাংশ - সাধারণ সঞ্চিতিতে স্থানান্তর = সমাপনী সংরক্ষিত আয়।" }
+      ],
+      formulas: [
+        "আদায়কৃত মূলধন = ইস্যুকৃত মূলধন - বকেয়া তলব",
+        "লভ্যাংশ = আদায়কৃত মূলধন × লভ্যাংশের হার %"
+      ],
+      quiz: [
+        { q: "লভ্যাংশ কোন মূলধনের ওপর ধার্য করা হয়?", opts: ["অনুমোদিত মূলধন", "ইস্যুকৃত মূলধন", "আদায়কৃত মূলধন", "সংরক্ষিত মূলধন"], ans: 2 }
+      ]
+    },
+    {
+      id: "p2c6",
+      no: "অধ্যায় ০৬",
+      title: "আর্থিক বিবরণী বিশ্লেষণ",
+      desc: "তারল্য অনুপাত, মুনাফা অর্জন ক্ষমতা ও সচ্ছলতা অনুপাত বিশ্লেষণ।",
+      toolTitle: "আর্থিক অনুপাত (Ratio Analysis) ও আদর্শ মান ক্যালকুলেটর",
+      notes: [
+        { heading: "তারল্য অনুপাতসমূহ", content: "চলতি অনুপাত (আদর্শ মান ২:১), ত্বরিত/অগ্নিপরীক্ষা অনুপাত (আদর্শ মান ১:১)।" },
+        { heading: "দায়-মালিকানা অনুপাত", content: "বহিঃদায় ÷ মালিকানাস্বত্ব। এর আদর্শ মান ১:১।" }
+      ],
+      formulas: [
+        "চলতি অনুপাত = চলতি সম্পদ ÷ চলতি দায় (আদর্শ মান ২:১)",
+        "ত্বরিত অনুপাত = (চলতি সম্পদ - সমাপনী মজুদ - অগ্রিম খরচ) ÷ চলতি দায় (আদর্শ মান ১:১)",
+        "মোট লাভের হার = (মোট লাভ ÷ নিট বিক্রয়) × ১০০"
+      ],
+      quiz: [
+        { q: "চলতি অনুপাতের আদর্শ মান কত?", opts: ["১ : ১", "২ : ১", "৩ : ১", "০.৫ : ১"], ans: 1 }
+      ]
+    },
+    {
+      id: "p2c7",
+      no: "অধ্যায় ০৭",
+      title: "উৎপাদন ব্যয় হিসাববিজ্ঞান",
+      desc: "মুখ্য ব্যয়, কারখানা ব্যয়, উৎপাদন ব্যয় এবং মোট ব্যয় বিবরণী (Cost Sheet)।",
+      toolTitle: "উৎপাদন ব্যয় বিবরণী (Cost Sheet) ক্যালকুলেটর",
+      notes: [
+        { heading: "ব্যয়ের স্তরসমূহ", content: "১. ব্যবহৃত কাঁচামাল + প্রত্যক্ষ মজুরি + প্রত্যক্ষ খরচ = মুখ্য ব্যয় (Prime Cost)। ২. মুখ্য ব্যয় + কারখানা উপরিব্যয় = কারখানা ব্যয়। ৩. কারখানা ব্যয় + অফিস ও প্রশাসনিক উপরিব্যয় = উৎপাদন ব্যয়।" },
+        { heading: "বিক্রয়মূল্য নির্ণয়", content: "উৎপাদন ব্যয় + বিক্রয় ও বণ্টন উপরিব্যয় = মোট ব্যয়। মোট ব্যয় + প্রত্যাশিত মুনাফা = বিক্রয়মূল্য।" }
+      ],
+      formulas: [
+        "মুখ্য ব্যয় = ব্যবহৃত কাঁচামাল + প্রত্যক্ষ শ্রম + প্রত্যক্ষ খরচ",
+        "উৎপাদন ব্যয় = মুখ্য ব্যয় + কারখানা উপরিব্যয় + প্রশাসনিক উপরিব্যয়",
+        "মোট ব্যয় = উৎপাদন ব্যয় + বিক্রয় ও বণ্টন উপরিব্যয়"
+      ],
+      quiz: [
+        { q: "প্রত্যক্ষ কাঁচামাল ও প্রত্যক্ষ মজুরির সমষ্টিকে কী বলে?", opts: ["কারখানা ব্যয়", "মুখ্য ব্যয়", "উৎপাদন ব্যয়", "মোট ব্যয়"], ans: 1 }
+      ]
+    },
+    {
+      id: "p2c8",
+      no: "অধ্যায় ০৮",
+      title: "মজুদ পণ্যের হিসাবরক্ষণ পদ্ধতি",
+      desc: "FIFO (আগে আসলে আগে যায়) এবং ভারযুক্ত গড় (Weighted Average) পদ্ধতিতে মজুদ মূল্যায়ন।",
+      toolTitle: "FIFO বনাম ভারযুক্ত গড় (Weighted Average) মজুদ ক্যালকুলেটর",
+      notes: [
+        { heading: "FIFO পদ্ধতি (First-In, First-Out)", content: "যে পণ্য আগে ক্রয় করা হয়েছে তা আগে ইস্যু বা বিক্রয় করা হয়। ফলে সমাপনী মজুদ সর্বশেষ ক্রয়মূল্যে মূল্যায়িত হয়।" },
+        { heading: "ভারযুক্ত গড় পদ্ধতি (Weighted Average)", content: "প্রতিবার নতুন ক্রয়ের পর মোট মূল্যকে মোট একক দিয়ে ভাগ করে নতুন গড় দর নির্ণয় করা হয়।" }
+      ],
+      formulas: [
+        "ভারযুক্ত গড় দর = (পূর্বের মজুদের মূল্য + নতুন ক্রয়ের মূল্য) ÷ (পূর্বের একক + নতুন ক্রয়ের একক)",
+        "সমাপনী মজুদ মূল্য = সমাপনী একক × নির্ধারিত দর"
+      ],
+      quiz: [
+        { q: "মুদ্রাস্ফীতির সময় কোন পদ্ধতিতে নিট মুনাফা বেশি দেখায়?", opts: ["FIFO", "LIFO", "ভারযুক্ত গড়", "নির্দিষ্ট দর"], ans: 0 }
+      ]
+    },
+    {
+      id: "p2c9",
+      no: "অধ্যায় ০৯",
+      title: "ব্যয় ও ব্যয়ের শ্রেণিবিভাগ (সমচ্ছেদ বিন্দু)",
+      desc: "স্থায়ী ব্যয়, পরিবর্তনশীল ব্যয়, দত্তাংশ (Contribution Margin) এবং সমচ্ছেদ বিন্দু (BEP)।",
+      toolTitle: "সমচ্ছেদ বিন্দু (Break-Even Point) ও নিরাপত্তা প্রান্ত ক্যালকুলেটর",
+      notes: [
+        { heading: "সমচ্ছেদ বিন্দু (BEP)", content: "বিক্রয়ের যে স্তরে প্রতিষ্ঠানের মোট আয় ও মোট ব্যয় সমান হয় (অর্থাৎ লাভ বা ক্ষতি কিছুই হয় না), তাকে সমচ্ছেদ বিন্দু বলে।" },
+        { heading: "নিরাপত্তা প্রান্ত (Margin of Safety)", content: "প্রকৃত বিক্রয় থেকে সমচ্ছেদ বিক্রয় বাদ দিলে নিরাপত্তা প্রান্ত পাওয়া যায়।" }
+      ],
+      formulas: [
+        "একক প্রতি দত্তাংশ (CM) = একক প্রতি বিক্রয়মূল্য - একক প্রতি পরিবর্তনশীল ব্যয়",
+        "সমচ্ছেদ বিন্দু (একক) = মোট স্থায়ী ব্যয় ÷ একক প্রতি দত্তাংশ",
+        "সমচ্ছেদ বিন্দু (টাকায়) = মোট স্থায়ী ব্যয় ÷ দত্তাংশ অনুপাত (P/V Ratio)"
+      ],
+      quiz: [
+        { q: "সমচ্ছেদ বিন্দুতে প্রতিষ্ঠানের নিট মুনাফা কত হয়?", opts: ["সর্বোচ্চ", "শূন্য (০)", "ঋণাত্মক", "স্থায়ী ব্যয়ের সমান"], ans: 1 }
+      ]
+    },
+    {
+      id: "p2c10",
+      no: "অধ্যায় ১০",
+      title: "ব্যবস্থাপনা হিসাববিজ্ঞান পরিচিতি (বাজেট)",
+      desc: "নমনীয় বাজেট (Flexible Budget) এবং নগদ বাজেট প্রস্তুতি।",
+      toolTitle: "নমনীয় বাজেট (Flexible Budget) সিমুলেটর",
+      notes: [
+        { heading: "স্থায়ী ও নমনীয় বাজেট", content: "স্থায়ী বাজেট একটি নির্দিষ্ট উৎপাদন মাত্রার জন্য তৈরি হয়, কিন্তু নমনীয় বাজেট বিভিন্ন উৎপাদন ক্ষমতার (যেমন ৬০%, ৮০%, ১০০%) জন্য তৈরি করা হয়।" },
+        { heading: "ব্যয়ের আচরণ", content: "উৎপাদন বাড়লে পরিবর্তনশীল ব্যয় মোট অঙ্কে বাড়ে (একক প্রতি স্থির থাকে), আর স্থায়ী ব্যয় মোট অঙ্কে স্থির থাকে।" }
+      ],
+      formulas: [
+        "মোট বাজেটকৃত ব্যয় = মোট স্থায়ী ব্যয় + (উৎপাদন একক × একক প্রতি পরিবর্তনশীল ব্যয়)"
+      ],
+      quiz: [
+        { q: "উৎপাদন মাত্রার পরিবর্তনের সাথে সাথে কোন বাজেট পরিবর্তন করা যায়?", opts: ["স্থায়ী বাজেট", "নমনীয় বাজেট", "মূলধন বাজেট", "বিক্রয় বাজেট"], ans: 1 }
+      ]
+    }
+  ]
+};
+
+// ==========================================
+// APPLICATION STATE
+// ==========================================
+let currentPaper = 1;
+let currentChapterIndex = 0;
+let currentTab = 'function';
+let searchQuery = '';
+
+// ==========================================
+// INITIALIZATION
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+  renderChapterSidebar();
+  loadChapter(0);
+
+  // Mobile Menu Listeners
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+    sidebar.classList.remove('-translate-x-full');
+    backdrop.classList.remove('hidden');
+  });
+  const closeMenu = () => {
+    sidebar.classList.add('-translate-x-full');
+    backdrop.classList.add('hidden');
+  };
+  document.getElementById('closeSidebarBtn').addEventListener('click', closeMenu);
+  backdrop.addEventListener('click', closeMenu);
+
+  // Search Listeners
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    searchQuery = e.target.value.toLowerCase();
+    renderChapterSidebar();
+  });
+  document.getElementById('mobileSearchInput').addEventListener('input', (e) => {
+    searchQuery = e.target.value.toLowerCase();
+    renderChapterSidebar();
+  });
+});
+
+// ==========================================
+// NAVIGATION & SIDEBAR RENDERING
+// ==========================================
+function switchPaper(paperNo) {
+  currentPaper = paperNo;
+  currentChapterIndex = 0;
+
+  const btn1 = document.getElementById('btnPaper1');
+  const btn2 = document.getElementById('btnPaper2');
+  const badge = document.getElementById('sidebarPaperBadge');
+
+  if (paperNo === 1) {
+    btn1.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-emerald-500 text-slate-950 shadow";
+    btn2.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white";
+    badge.textContent = "হিসাববিজ্ঞান ১ম পত্র";
+  } else {
+    btn2.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-emerald-500 text-slate-950 shadow";
+    btn1.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white";
+    badge.textContent = "হিসাববিজ্ঞান ২য় পত্র";
+  }
+
+  renderChapterSidebar();
+  loadChapter(0);
+}
+
+function renderChapterSidebar() {
+  const listEl = document.getElementById('chapterList');
+  const chapters = chaptersData[currentPaper];
+  listEl.innerHTML = '';
+
+  const filtered = chapters.map((c, idx) => ({ ...c, originalIdx: idx }))
+    .filter(c => c.title.toLowerCase().includes(searchQuery) || c.desc.toLowerCase().includes(searchQuery) || c.no.includes(searchQuery));
+
+  document.getElementById('totalChaptersCount').textContent = `${filtered.length}টি`;
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="p-4 text-center text-sm text-slate-400">কোনো অধ্যায় পাওয়া যায়নি</div>`;
+    return;
+  }
+
+  filtered.forEach(chap => {
+    const isActive = chap.originalIdx === currentChapterIndex;
+    const hasPersonalNote = localStorage.getItem(`hsc_acc_note_${chap.id}`)?.trim().length > 0;
+
+    const btn = document.createElement('button');
+    btn.onclick = () => {
+      loadChapter(chap.originalIdx);
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.add('hidden');
+    };
+    btn.className = `w-full text-left p-3 rounded-xl transition-all flex items-start gap-3 border ${
+      isActive
+        ? 'bg-emerald-50/90 border-emerald-300 text-emerald-950 shadow-sm'
+        : 'bg-white border-transparent hover:bg-slate-50 text-slate-700'
+    }`;
+
+    btn.innerHTML = `
+      <span class="mt-0.5 px-2 py-0.5 rounded-md text-xs font-bold shrink-0 ${
+        isActive ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'
+      }">${chap.no.replace('অধ্যায় ', '')}</span>
+      <div class="flex-1 min-w-0">
+        <div class="font-semibold text-sm leading-snug truncate">${chap.title}</div>
+        <div class="text-xs text-slate-500 truncate mt-0.5">${chap.toolTitle}</div>
+      </div>
+      ${hasPersonalNote ? '<span title="ব্যক্তিগত নোট সংরক্ষিত আছে" class="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>' : ''}
+    `;
+    listEl.appendChild(btn);
+  });
+}
+
+function loadChapter(index) {
+  currentChapterIndex = index;
+  const chap = chaptersData[currentPaper][index];
+
+  document.getElementById('activePaperTag').textContent = currentPaper === 1 ? '১ম পত্র' : '২য় পত্র';
+  document.getElementById('activeChapterNo').textContent = chap.no;
+  document.getElementById('activeChapterTitle').textContent = chap.title;
+  document.getElementById('activeChapterDesc').textContent = chap.desc;
+
+  renderChapterSidebar();
+  switchTab(currentTab);
+}
+
+function prevChapter() {
+  if (currentChapterIndex > 0) {
+    loadChapter(currentChapterIndex - 1);
+  } else if (currentPaper === 2) {
+    switchPaper(1);
+    loadChapter(9);
+  }
+}
+
+function nextChapter() {
+  if (currentChapterIndex < chaptersData[currentPaper].length - 1) {
+    loadChapter(currentChapterIndex + 1);
+  } else if (currentPaper === 1) {
+    switchPaper(2);
+    loadChapter(0);
+  }
+}
+
+function switchTab(tabName) {
+  currentTab = tabName;
+  const tabs = ['function', 'notes', 'personal', 'quiz'];
+  tabs.forEach(t => {
+    const el = document.getElementById(`tab-${t}`);
+    if (t === tabName) {
+      el.className = "tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-emerald-600 text-white shadow-sm";
+    } else {
+      el.className = "tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200";
+    }
+  });
+
+  const chap = chaptersData[currentPaper][currentChapterIndex];
+  const container = document.getElementById('tabContentArea');
+
+  if (tabName === 'function') {
+    container.innerHTML = renderChapterFunctionUI(chap);
+  } else if (tabName === 'notes') {
+    container.innerHTML = renderChapterNotesUI(chap);
+  } else if (tabName === 'personal') {
+    container.innerHTML = renderPersonalNotesUI(chap);
+  } else if (tabName === 'quiz') {
+    container.innerHTML = renderQuizUI(chap);
+  }
+}
+
+// ==========================================
+// TAB 2: CHAPTER NOTES & FORMULAS UI
+// ==========================================
+function renderChapterNotesUI(chap) {
+  return `
+    <div class="space-y-6 animate-fadeIn">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-bold text-slate-900">📖 ${chap.title} — গুরুত্বপূর্ণ সারসংক্ষেপ</h3>
+        <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">বোর্ড পরীক্ষার জন্য সংক্ষিপ্ত নোট</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        ${chap.notes.map(n => `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition">
+            <h4 class="font-bold text-emerald-800 text-base mb-1.5">✦ ${n.heading}</h4>
+            <p class="text-slate-700 text-sm leading-relaxed">${n.content}</p>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-inner">
+        <h4 class="text-emerald-400 font-bold text-base mb-3 flex items-center gap-2">
+          <span>📐</span> প্রয়োজনীয় সূত্রাবলি (Formulas)
+        </h4>
+        <ul class="space-y-2.5">
+          ${chap.formulas.map(f => `
+            <li class="bg-slate-800/90 border border-slate-700 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-100 flex items-center gap-2.5">
+              <span class="text-emerald-400 font-bold">⇒</span>
+              <span>${f}</span>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+// ==========================================
+// TAB 3: PERSONAL NOTES (LOCALSTORAGE)
+// ==========================================
+function renderPersonalNotesUI(chap) {
+  const storageKey = `hsc_acc_note_${chap.id}`;
+  const savedNote = localStorage.getItem(storageKey) || '';
+
+  return `
+    <div class="space-y-4 animate-fadeIn">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">📝 আমার ব্যক্তিগত নোট (${chap.no}: ${chap.title})</h3>
+          <p class="text-xs text-slate-500">আপনার ক্লাসের নোট, গুরুত্বপূর্ণ অঙ্কের নিয়ম বা পরীক্ষার টিপস এখানে লিখে রাখুন। এটি আপনার ব্রাউজারে স্থায়ীভাবে সেভ থাকবে।</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="downloadPersonalNote('${chap.id}', '${chap.title}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+            ⬇ নোট ডাউনলোড (.txt)
+          </button>
+          <button onclick="savePersonalNote('${chap.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">
+            💾 সংরক্ষণ করুন
+          </button>
+        </div>
+      </div>
+
+      <textarea id="personalNoteTextarea" rows="11"
+        placeholder="এখানে আপনার নিজস্ব নোট লিখুন... যেমন: এই অধ্যায়ের কোন সমন্বয়টি পরীক্ষায় বেশি আসে..."
+        class="w-full p-4 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 text-slate-800 text-sm leading-relaxed bg-amber-50/30">${savedNote}</textarea>
+
+      <div class="flex items-center justify-between text-xs text-slate-500">
+        <span>টিপস: প্রতি অধ্যায়ের জন্য আলাদা আলাদা নোট সেভ করা যায়।</span>
+        <button onclick="clearPersonalNote('${chap.id}')" class="text-rose-600 hover:underline">নোট মুছে ফেলুন</button>
+      </div>
+    </div>
+  `;
+}
+
+function savePersonalNote(chapId) {
+  const text = document.getElementById('personalNoteTextarea').value;
+  localStorage.setItem(`hsc_acc_note_${chapId}`, text);
+  renderChapterSidebar();
+  showToast("আপনার ব্যক্তিগত নোট সফলভাবে সংরক্ষিত হয়েছে!");
+}
+
+function clearPersonalNote(chapId) {
+  if (confirm("আপনি কি এই অধ্যায়ের ব্যক্তিগত নোট মুছে ফেলতে চান?")) {
+    localStorage.removeItem(`hsc_acc_note_${chapId}`);
+    document.getElementById('personalNoteTextarea').value = '';
+    renderChapterSidebar();
+    showToast("নোট মুছে ফেলা হয়েছে।");
+  }
+}
+
+function downloadPersonalNote(chapId, title) {
+  const text = document.getElementById('personalNoteTextarea').value;
+  if (!text.trim()) {
+    showToast("ডাউনলোড করার আগে কিছু লিখুন!");
+    return;
+  }
+  const blob = new Blob([`HSC হিসাববিজ্ঞান নোট - ${title}
+====================================
+
+${text}`], { type: 'text/plain;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `${chapId}_note.txt`;
+  link.click();
+}
+
+// ==========================================
+// TAB 4: INTERACTIVE MCQ QUIZ
+// ==========================================
+function renderQuizUI(chap) {
+  return `
+    <div class="space-y-5 animate-fadeIn">
+      <div class="border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-bold text-slate-900">🎯 বহুনির্বাচনি অনুশীলন (MCQ) — ${chap.title}</h3>
+        <p class="text-xs text-slate-500">সঠিক উত্তরে ক্লিক করে আপনার প্রস্তুতি যাচাই করুন।</p>
+      </div>
+
+      <div class="space-y-4">
+        ${chap.quiz.map((item, qIdx) => `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-800 text-sm mb-3">${qIdx + 1}. ${item.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${item.opts.map((opt, oIdx) => `
+                <button onclick="checkQuizAnswer(this, ${oIdx === item.ans}, 'quiz-feedback-${qIdx}')"
+                  class="text-left px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-sm font-medium transition">
+                  ${['ক', 'খ', 'গ', 'ঘ'][oIdx]}) ${opt}
+                </button>
+              `).join('')}
+            </div>
+            <div id="quiz-feedback-${qIdx}" class="mt-2.5 text-xs font-bold hidden"></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function checkQuizAnswer(btn, isCorrect, feedbackId) {
+  const fb = document.getElementById(feedbackId);
+  fb.classList.remove('hidden');
+  if (isCorrect) {
+    btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+    fb.className = "mt-2.5 text-xs font-bold text-emerald-700";
+    fb.textContent = "✔ অভিনন্দন! আপনার উত্তরটি সঠিক হয়েছে।";
+  } else {
+    btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+    fb.className = "mt-2.5 text-xs font-bold text-rose-600";
+    fb.textContent = "✘ ভুল উত্তর! আবার চেষ্টা করুন।";
+  }
+}
+
+// ==========================================
+// TAB 1: DEDICATED INTERACTIVE FUNCTION PER CHAPTER
+// ==========================================
+function renderChapterFunctionUI(chap) {
+  const header = `
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-5">
+      <div>
+        <span class="text-xs font-bold uppercase text-emerald-600 tracking-wider">ইন্টারঅ্যাক্টিভ ল্যাব টুল</span>
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900">🧮 ${chap.toolTitle}</h3>
+      </div>
+      <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">তাৎক্ষণিক হিসাব</span>
+    </div>
+  `;
+
+  switch (chap.id) {
+    // ---------------- PAPER 1 ----------------
+    case "p1c1":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-slate-800 text-sm">উপাদানসমূহের পরিমাণ বসান (টাকায়):</h4>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">প্রারম্ভিক মূলধন (C)</label>
+              <input id="eq_c" type="number" value="500000" oninput="calcP1C1()" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">মোট আয় (R)</label>
+              <input id="eq_r" type="number" value="180000" oninput="calcP1C1()" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">মোট ব্যয় (E)</label>
+              <input id="eq_e" type="number" value="95000" oninput="calcP1C1()" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">উত্তোলন (D)</label>
+              <input id="eq_d" type="number" value="25000" oninput="calcP1C1()" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">মোট দায় (L)</label>
+              <input id="eq_l" type="number" value="140000" oninput="calcP1C1()" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+          </div>
+          <div class="bg-slate-900 text-white p-5 rounded-2xl flex flex-col justify-between">
+            <div>
+              <h4 class="text-emerald-400 font-bold text-base mb-4">সমীকরণের ফলাফল (A = L + OE)</h4>
+              <div class="space-y-3 text-sm">
+                <div class="flex justify-between p-3 rounded-xl bg-slate-800">
+                  <span>মালিকানাস্বত্ব (OE = C + R - E - D):</span>
+                  <strong id="res_oe" class="text-amber-400">৫,৬০,০০০ ৳</strong>
+                </div>
+                <div class="flex justify-between p-3 rounded-xl bg-slate-800">
+                  <span>দায় + মালিকানাস্বত্ব (L + OE):</span>
+                  <strong id="res_loe" class="text-sky-400">৭,০০,০০০ ৳</strong>
+                </div>
+                <div class="flex justify-between p-4 rounded-xl bg-emerald-600 text-white font-bold text-base">
+                  <span>মোট সম্পদ (Assets):</span>
+                  <span id="res_a">৭,০০,০০০ ৳</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-400 mt-4">✔ হিসাব সমীকরণের উভয় পাশ সর্বদা সমান প্রমাণিত।</p>
+          </div>
+        </div>
+      `;
+
+    case "p1c2":
+      return header + `
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">হিসাবের শ্রেণি নির্বাচন করুন</label>
+              <select id="dc_type" onchange="calcP1C2()" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="asset">সম্পদ (Asset)</option>
+                <option value="expense">ব্যয় (Expense)</option>
+                <option value="liability">দায় (Liability)</option>
+                <option value="equity">মালিকানাস্বত্ব (Equity)</option>
+                <option value="revenue">আয় (Revenue)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">পরিবর্তনের ধরন</label>
+              <select id="dc_change" onchange="calcP1C2()" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="inc">বৃদ্ধি পেয়েছে (+)</option>
+                <option value="dec">হ্রাস পেয়েছে (-)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">হিসাবের নাম (ঐচ্ছিক)</label>
+              <input id="dc_name" type="text" placeholder="যেমন: আসবাবপত্র / বেতন" oninput="calcP1C2()" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+          </div>
+          <div id="dc_result" class="p-6 rounded-2xl bg-emerald-900 text-white text-center shadow">
+            <p class="text-xs uppercase tracking-wider text-emerald-300">আধুনিক পদ্ধতি অনুযায়ী সিদ্ধান্ত</p>
+            <h4 class="text-2xl font-bold mt-1">হিসাবটি <span class="text-amber-300 underline">ডেবিট (Debit)</span> হবে</h4>
+            <p class="text-sm text-slate-200 mt-1">কারণ: সম্পদ বৃদ্ধি পেলে ডেবিট হয়।</p>
+          </div>
+        </div>
+      `;
+
+    case "p1c3":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">নগদান বই অনুযায়ী ব্যাংক জমার উদ্বৃত্ত</label>
+              <input id="br_cash" type="number" value="50000" oninput="calcP1C3()" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-emerald-700 mb-1">(+) ইস্যুকৃত চেক যা ব্যাংকে উপস্থাপিত হয়নি</label>
+              <input id="br_add1" type="number" value="12000" oninput="calcP1C3()" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-emerald-700 mb-1">(+) ব্যাংক কর্তৃক মঞ্জুরকৃত সুদ / সরাসরি আদায়</label>
+              <input id="br_add2" type="number" value="3000" oninput="calcP1C3()" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-rose-700 mb-1">(-) আদায়ের জন্য জমাকৃত চেক যা আদায় হয়নি</label>
+              <input id="br_sub1" type="number" value="8000" oninput="calcP1C3()" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-rose-700 mb-1">(-) ব্যাংক চার্জ / ব্যাংক কর্তৃক সরাসরি পরিশোধ</label>
+              <input id="br_sub2" type="number" value="1500" oninput="calcP1C3()" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+          </div>
+          <div class="bg-slate-900 text-white p-6 rounded-2xl flex flex-col justify-center items-center text-center">
+            <span class="text-xs text-emerald-400 font-semibold uppercase">ব্যাংক বিবরণী (Pass Book) অনুযায়ী জের</span>
+            <div id="br_result" class="text-3xl sm:text-4xl font-bold text-white my-3">৫৫,৫০০ ৳</div>
+            <p class="text-xs text-slate-400">সূত্র: নগদান জের + (১২,০০০ + ৩,০০০) - (৮,০০০ + ১,৫০০)</p>
+          </div>
+        </div>
+      `;
+
+    case "p1c4":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">রেওয়ামিলের ডেবিট দিকের মোট যোগফল (৳)</label>
+              <input id="tb_dr" type="number" value="245000" oninput="calcP1C4()" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">রেওয়ামিলের ক্রেডিট দিকের মোট যোগফল (৳)</label>
+              <input id="tb_cr" type="number" value="250000" oninput="calcP1C4()" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm">
+            </div>
+          </div>
+          <div id="tb_res_box" class="p-6 rounded-2xl bg-amber-900 text-white flex flex-col justify-center">
+            <h4 class="font-bold text-amber-300 text-base">অনিশ্চিত হিসাব (Suspense A/c) প্রয়োজন!</h4>
+            <p class="text-sm mt-2">ডেবিট দিকে <strong>৫,০০০ ৳</strong> কম আছে। তাই অনিশ্চিত হিসাব <strong>ডেবিট (৫,০০০ ৳)</strong> লিখে রেওয়ামিল মেলাতে হবে।</p>
+          </div>
+        </div>
+      `;
+
+    case "p1c5":
+      return header + `
+        <div class="space-y-4">
+          <label class="block text-sm font-bold text-slate-700">একটি বাস্তব ব্যবসায়িক ঘটনা নির্বাচন করুন:</label>
+          <select id="gaap_select" onchange="calcP1C5()" class="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium">
+            <option value="0">১. মালিক ব্যবসায় হতে ব্যক্তিগত প্রয়োজনে নগদ টাকা নিলেন।</option>
+            <option value="1">২. সমাপনী মজুদ পণ্য ক্রয়মূল্য ও বাজারমূল্যের মধ্যে যেটি কম তাতে মূল্যায়ন করা হলো।</option>
+            <option value="2">৩. বকেয়া বেতন চলতি বছরের ব্যয়ের সাথে যোগ করা হলো।</option>
+            <option value="3">৪. একটি ক্যালকুলেটর ক্রয় করে স্থায়ী সম্পদ না দেখিয়ে মনিহারি খরচ দেখানো হলো।</option>
+          </select>
+          <div id="gaap_output" class="p-5 rounded-2xl bg-slate-900 text-white">
+            <span class="text-xs text-emerald-400 font-bold">প্রযোজ্য নীতি / ধারণা:</span>
+            <h4 class="text-xl font-bold mt-1">ব্যবসায়িক সত্তা ধারণা (Business Entity Concept)</h4>
+            <p class="text-sm text-slate-300 mt-1.5">ব্যাখ্যা: মালিক ও ব্যবসায় প্রতিষ্ঠান দুটি সম্পূর্ণ আলাদা সত্তা। তাই মালিকের ব্যক্তিগত উত্তোলন মূলধন থেকে বাদ দেওয়া হয়।</p>
+          </div>
+        </div>
+      `;
+
+    case "p1c6":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div><label class="text-xs font-bold">প্রাপ্য হিসাব (রেওয়ামিল)</label><input id="ar_total" type="number" value="105000" oninput="calcP1C6()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">পুরাতন অনাদায়ী পাওনা (রেওয়ামিল)</label><input id="ar_old_bad" type="number" value="2000" oninput="calcP1C6()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">নতুন / অলিখিত অনাদায়ী পাওনা</label><input id="ar_new_bad" type="number" value="5000" oninput="calcP1C6()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">নতুন সঞ্চিতির হার (%)</label><input id="ar_rate" type="number" value="5" oninput="calcP1C6()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">পুরাতন অনাদায়ী পাওনা সঞ্চিতি</label><input id="ar_old_prov" type="number" value="4000" oninput="calcP1C6()" class="w-full p-2 rounded-lg border text-sm"></div>
+          </div>
+          <div class="bg-slate-900 text-white p-5 rounded-2xl space-y-3">
+            <h4 class="text-emerald-400 font-bold">হিসাবের ফলাফল</h4>
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>নতুন সঞ্চিতি (৫%):</span><strong id="res_new_prov">৫,০০০ ৳</strong></div>
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>মোট অনাদায়ী পাওনা খরচ (আয় বিবরণী):</span><strong id="res_bad_exp" class="text-amber-400">৮,০০০ ৳</strong></div>
+            <div class="p-3 bg-emerald-700 rounded-xl flex justify-between text-sm"><span>নিট প্রাপ্য হিসাব (আর্থিক অবস্থা):</span><strong id="res_net_ar">৯৫,০০০ ৳</strong></div>
+          </div>
+        </div>
+      `;
+
+    case "p1c7":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div><label class="text-xs font-bold">আয় বিবরণী কলামের ডেবিট যোগফল (ব্যয়সমূহ)</label><input id="ws_dr" type="number" value="120000" oninput="calcP1C7()" class="w-full p-2.5 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">আয় বিবরণী কলামের ক্রেডিট যোগফল (আয়সমূহ)</label><input id="ws_cr" type="number" value="165000" oninput="calcP1C7()" class="w-full p-2.5 rounded-lg border text-sm"></div>
+          </div>
+          <div id="ws_res" class="bg-emerald-900 text-white p-6 rounded-2xl flex flex-col justify-center">
+            <span class="text-xs text-emerald-300 font-bold">কার্যপত্র ফলাফল</span>
+            <h4 class="text-2xl font-bold mt-1">নিট লাভ: ৪৫,০০০ ৳</h4>
+            <p class="text-xs text-slate-200 mt-2">বসানোর নিয়ম: আয় বিবরণীর ডেবিট কলামে ৪৫,০০০ ৳ এবং আর্থিক অবস্থার বিবরণীর ক্রেডিট কলামে ৪৫,০০০ ৳ বসবে।</p>
+          </div>
+        </div>
+      `;
+
+    case "p1c8":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div><label class="text-xs font-bold">সম্পত্তির মোট ক্রয়মূল্য (৳)</label><input id="dep_cost" type="number" value="200000" oninput="calcP1C8()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">ভগ্নাবশেষ মূল্য (Salvage Value)</label><input id="dep_salvage" type="number" value="20000" oninput="calcP1C8()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">আনুমানিক আয়ুষ্কাল (বছর)</label><input id="dep_life" type="number" value="5" oninput="calcP1C8()" class="w-full p-2 rounded-lg border text-sm"></div>
+          </div>
+          <div class="bg-slate-900 text-white p-5 rounded-2xl space-y-3">
+            <h4 class="text-emerald-400 font-bold">অবচয় বিশ্লেষণ</h4>
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>সরলরৈখিক বার্ষিক অবচয়:</span><strong id="res_dep_sl" class="text-amber-400">৩৬,০০০ ৳</strong></div>
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>অবচয়ের হার (সরলরৈখিক):</span><strong id="res_dep_rate">২০%</strong></div>
+            <div class="p-3 bg-emerald-700 rounded-xl flex justify-between text-sm"><span>ক্রমহ্রাসমান ১ম বছরের অবচয় (দ্বিগুণ হারে):</span><strong id="res_dep_rb">৮০,০০০ ৳</strong></div>
+          </div>
+        </div>
+      `;
+
+    case "p1c9":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div><label class="text-xs font-bold">নিট বিক্রয় (৳)</label><input id="fs_sales" type="number" value="500000" oninput="calcP1C9()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">বিক্রীত পণ্যের ব্যয় (COGS)</label><input id="fs_cogs" type="number" value="320000" oninput="calcP1C9()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">পরিচালন ব্যয়সমূহ</label><input id="fs_opex" type="number" value="80000" oninput="calcP1C9()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">নিট অপরিচালন আয় (+) / ব্যয় (-)</label><input id="fs_nonop" type="number" value="10000" oninput="calcP1C9()" class="w-full p-2 rounded-lg border text-sm"></div>
+          </div>
+          <div class="bg-slate-900 text-white p-5 rounded-2xl space-y-3">
+            <h4 class="text-emerald-400 font-bold">বিশদ আয় বিবরণী সারসংক্ষেপ</h4>
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>মোট লাভ (Gross Profit):</span><strong id="res_gp">১,৮০,০০০ ৳</strong></div>
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>পরিচালন মুনাফা:</span><strong id="res_opinc">১,০০,০০০ ৳</strong></div>
+            <div class="p-4 bg-emerald-600 rounded-xl flex justify-between font-bold text-base"><span>নিট মুনাফা (Net Profit):</span><span id="res_np">১,১০,০০০ ৳</span></div>
+          </div>
+        </div>
+      `;
+
+    case "p1c10":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div><label class="text-xs font-bold">প্রারম্ভিক মূলধন (৳)</label><input id="se_open" type="number" value="150000" oninput="calcP1C10()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">সমাপনী মূলধন (৳)</label><input id="se_close" type="number" value="220000" oninput="calcP1C10()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">অতিরিক্ত মূলধন (৳)</label><input id="se_add" type="number" value="30000" oninput="calcP1C10()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">মালিকের উত্তোলন (৳)</label><input id="se_draw" type="number" value="20000" oninput="calcP1C10()" class="w-full p-2 rounded-lg border text-sm"></div>
+          </div>
+          <div id="se_res" class="bg-slate-900 text-white p-6 rounded-2xl flex flex-col justify-center items-center text-center">
+            <span class="text-xs text-emerald-400 font-bold">একতরফা দাখিলা ফলাফল</span>
+            <h4 class="text-3xl font-bold text-white my-2">নিট লাভ: ৬০,০০০ ৳</h4>
+            <p class="text-xs text-slate-400">(২,২০,০০০ + ২০,০০০) - (১,৫০,০০০ + ৩০,০০০)</p>
+          </div>
+        </div>
+      `;
+
+    // ---------------- PAPER 2 ----------------
+    case "p2c1":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div><label class="text-xs font-bold">চলতি বছরে প্রাপ্ত মোট চাঁদা</label><input id="np_rec" type="number" value="80000" oninput="calcP2C1()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold text-emerald-700">(+) চলতি বছরের বকেয়া চাঁদা</label><input id="np_cur_due" type="number" value="10000" oninput="calcP2C1()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold text-emerald-700">(+) বিগত বছরের অগ্রিম চাঁদা</label><input id="np_prev_adv" type="number" value="5000" oninput="calcP2C1()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold text-rose-700">(-) বিগত বছরের বকেয়া চাঁদা</label><input id="np_prev_due" type="number" value="8000" oninput="calcP2C1()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold text-rose-700">(-) চলতি বছরের অগ্রিম চাঁদা</label><input id="np_cur_adv" type="number" value="4000" oninput="calcP2C1()" class="w-full p-2 rounded-lg border text-sm"></div>
+          </div>
+          <div class="bg-slate-900 text-white p-6 rounded-2xl flex flex-col justify-center items-center text-center">
+            <span class="text-xs text-emerald-400 font-bold">আয়-ব্যয় হিসাবে প্রদর্শিতব্য চাঁদা আয়</span>
+            <div id="np_res" class="text-3xl font-bold my-3">৮৩,০০০ ৳</div>
+            <p class="text-xs text-slate-400">চলতি বছরের প্রকৃত অর্জিত চাঁদা আয়</p>
+          </div>
+        </div>
+      `;
+
+    case "p2c2":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div><label class="text-xs font-bold">প্রতি মাসে উত্তোলনের পরিমাণ (৳)</label><input id="pt_amt" type="number" value="2000" oninput="calcP2C2()" class="w-full p-2.5 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">বার্ষিক সুদের হার (%)</label><input id="pt_rate" type="number" value="10" oninput="calcP2C2()" class="w-full p-2.5 rounded-lg border text-sm"></div>
+            <div>
+              <label class="text-xs font-bold">উত্তোলনের সময়কাল</label>
+              <select id="pt_timing" onchange="calcP2C2()" class="w-full p-2.5 rounded-lg border text-sm bg-white">
+                <option value="6.5">প্রতি মাসের শুরুতে (৬.৫ মাস)</option>
+                <option value="6">প্রতি মাসের মাঝামাঝি (৬ মাস)</option>
+                <option value="5.5">প্রতি মাসের শেষে (৫.৫ মাস)</option>
+              </select>
+            </div>
+          </div>
+          <div class="bg-slate-900 text-white p-6 rounded-2xl flex flex-col justify-center items-center text-center">
+            <span class="text-xs text-emerald-400 font-bold">বার্ষিক উত্তোলনের সুদ</span>
+            <div id="pt_res" class="text-3xl font-bold my-3">১,৩০০ ৳</div>
+            <p id="pt_formula_txt" class="text-xs text-slate-400">২,০০০ × ১০% × ৬.৫ = ১,৩০০ ৳</p>
+          </div>
+        </div>
+      `;
+
+    case "p2c3":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div><label class="text-xs font-bold">পরিচালন কার্যক্রম হতে নিট নগদ প্রবাহ</label><input id="cf_op" type="number" value="95000" oninput="calcP2C3()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">বিনিয়োগ কার্যক্রম হতে নিট নগদ প্রবাহ</label><input id="cf_inv" type="number" value="-40000" oninput="calcP2C3()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">অর্থায়ন কার্যক্রম হতে নিট নগদ প্রবাহ</label><input id="cf_fin" type="number" value="25000" oninput="calcP2C3()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">প্রারম্ভিক নগদ তহবিল</label><input id="cf_open" type="number" value="30000" oninput="calcP2C3()" class="w-full p-2 rounded-lg border text-sm"></div>
+          </div>
+          <div class="bg-slate-900 text-white p-5 rounded-2xl space-y-3 flex flex-col justify-center">
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>নিট নগদ বৃদ্ধি/হ্রাস:</span><strong id="cf_net" class="text-amber-400">৮০,০০০ ৳</strong></div>
+            <div class="p-4 bg-emerald-600 rounded-xl flex justify-between font-bold text-base"><span>সমাপনী নগদ জের:</span><span id="cf_close">১,১০,০০০ ৳</span></div>
+          </div>
+        </div>
+      `;
+
+    case "p2c4":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div><label class="text-xs font-bold">বিলিকৃত শেয়ার সংখ্যা</label><input id="sh_qty" type="number" value="10000" oninput="calcP2C4()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">প্রতি শেয়ারের লিখিত মূল্য (৳)</label><input id="sh_face" type="number" value="100" oninput="calcP2C4()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">প্রতি শেয়ারে অধিহার (+) / অবহার (-)</label><input id="sh_prem" type="number" value="10" oninput="calcP2C4()" class="w-full p-2 rounded-lg border text-sm"></div>
+          </div>
+          <div class="bg-slate-900 text-white p-5 rounded-2xl space-y-3">
+            <h4 class="text-emerald-400 font-bold">শেয়ার মূলধন ও ব্যাংক হিসাব</h4>
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>শেয়ার মূলধন (ক্রেডিট):</span><strong id="sh_cap">১০,০০,০০০ ৳</strong></div>
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span id="sh_prem_label">শেয়ার অধিহার (ক্রেডিট):</span><strong id="sh_prem_val" class="text-amber-400">১,০০,০০০ ৳</strong></div>
+            <div class="p-4 bg-emerald-600 rounded-xl flex justify-between font-bold text-base"><span>ব্যাংক হিসাব (ডেবিট):</span><span id="sh_bank">১১,০০,০০০ ৳</span></div>
+          </div>
+        </div>
+      `;
+
+    case "p2c5":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div><label class="text-xs font-bold">বিগত বছরের সংরক্ষিত আয়</label><input id="re_open" type="number" value="120000" oninput="calcP2C5()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">চলতি বছরের নিট লাভ</label><input id="re_profit" type="number" value="250000" oninput="calcP2C5()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">আদায়কৃত মূলধন (লভ্যাংশের ভিত্তি)</label><input id="re_cap" type="number" value="1000000" oninput="calcP2C5()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">ঘোষিত লভ্যাংশের হার (%)</label><input id="re_div_rate" type="number" value="10" oninput="calcP2C5()" class="w-full p-2 rounded-lg border text-sm"></div>
+          </div>
+          <div class="bg-slate-900 text-white p-5 rounded-2xl space-y-3">
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>প্রদেয় লভ্যাংশ (১০%):</span><strong id="re_div" class="text-rose-400">১,০০,০০০ ৳</strong></div>
+            <div class="p-4 bg-emerald-600 rounded-xl flex justify-between font-bold text-base"><span>সমাপনী সংরক্ষিত আয়:</span><span id="re_close">২,৭০,০০০ ৳</span></div>
+          </div>
+        </div>
+      `;
+
+    case "p2c6":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div><label class="text-xs font-bold">মোট চলতি সম্পদ (৳)</label><input id="ra_ca" type="number" value="200000" oninput="calcP2C6()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">সমাপনী মজুদ ও অগ্রিম ব্যয় (৳)</label><input id="ra_inv" type="number" value="60000" oninput="calcP2C6()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">মোট চলতি দায় (৳)</label><input id="ra_cl" type="number" value="100000" oninput="calcP2C6()" class="w-full p-2 rounded-lg border text-sm"></div>
+          </div>
+          <div class="bg-slate-900 text-white p-5 rounded-2xl space-y-3">
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>চলতি অনুপাত (আদর্শ ২:১):</span><strong id="ra_cr" class="text-emerald-400">2.00 : 1</strong></div>
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>ত্বরিত অনুপাত (আদর্শ ১:১):</span><strong id="ra_qr" class="text-amber-400">1.40 : 1</strong></div>
+            <p id="ra_comment" class="text-xs text-slate-300 bg-slate-800/60 p-3 rounded-xl">মন্তব্য: প্রতিষ্ঠানের স্বল্পমেয়াদী ঋণ পরিশোধ ক্ষমতা সন্তোষজনক।</p>
+          </div>
+        </div>
+      `;
+
+    case "p2c7":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div><label class="text-xs font-bold">ব্যবহৃত কাঁচামাল (৳)</label><input id="cs_rm" type="number" value="120000" oninput="calcP2C7()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">প্রত্যক্ষ মজুরি ও খরচ (৳)</label><input id="cs_dl" type="number" value="80000" oninput="calcP2C7()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">কারখানা উপরিব্যয় (৳)</label><input id="cs_foh" type="number" value="50000" oninput="calcP2C7()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">প্রশাসনিক ও বিক্রয় উপরিব্যয় (৳)</label><input id="cs_op" type="number" value="40000" oninput="calcP2C7()" class="w-full p-2 rounded-lg border text-sm"></div>
+          </div>
+          <div class="bg-slate-900 text-white p-5 rounded-2xl space-y-3">
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>মুখ্য ব্যয় (Prime Cost):</span><strong id="cs_prime">২,০০,০০০ ৳</strong></div>
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>কারখানা ব্যয় (Factory Cost):</span><strong id="cs_fact">২,৫০,০০০ ৳</strong></div>
+            <div class="p-4 bg-emerald-600 rounded-xl flex justify-between font-bold text-base"><span>মোট ব্যয় (Total Cost):</span><span id="cs_total">২,৯০,০০০ ৳</span></div>
+          </div>
+        </div>
+      `;
+
+    case "p2c8":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <p class="text-xs font-bold text-slate-500">১ম ক্রয় / প্রারম্ভিক মজুদ:</p>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="inv_q1" type="number" value="100" placeholder="একক" oninput="calcP2C8()" class="p-2 rounded-lg border text-sm">
+              <input id="inv_p1" type="number" value="20" placeholder="দর" oninput="calcP2C8()" class="p-2 rounded-lg border text-sm">
+            </div>
+            <p class="text-xs font-bold text-slate-500">২য় ক্রয়:</p>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="inv_q2" type="number" value="150" placeholder="একক" oninput="calcP2C8()" class="p-2 rounded-lg border text-sm">
+              <input id="inv_p2" type="number" value="25" placeholder="দর" oninput="calcP2C8()" class="p-2 rounded-lg border text-sm">
+            </div>
+            <div><label class="text-xs font-bold text-rose-700">মোট ইস্যুকৃত একক (বিক্রয়)</label><input id="inv_issue" type="number" value="180" oninput="calcP2C8()" class="w-full p-2 rounded-lg border text-sm"></div>
+          </div>
+          <div class="bg-slate-900 text-white p-5 rounded-2xl space-y-3">
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>সমাপনী মজুদ একক:</span><strong id="inv_rem_q">৭০ একক</strong></div>
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>FIFO পদ্ধতিতে সমাপনী মূল্য:</span><strong id="inv_fifo" class="text-amber-400">১,৭৫০ ৳</strong></div>
+            <div class="p-3 bg-emerald-700 rounded-xl flex justify-between text-sm"><span>ভারযুক্ত গড় পদ্ধতিতে সমাপনী মূল্য:</span><strong id="inv_wavg">১,৬১০ ৳</strong></div>
+          </div>
+        </div>
+      `;
+
+    case "p2c9":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div><label class="text-xs font-bold">মোট স্থায়ী ব্যয় (Fixed Cost)</label><input id="bep_fc" type="number" value="60000" oninput="calcP2C9()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">একক প্রতি বিক্রয়মূল্য (৳)</label><input id="bep_sp" type="number" value="50" oninput="calcP2C9()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">একক প্রতি পরিবর্তনশীল ব্যয় (৳)</label><input id="bep_vc" type="number" value="30" oninput="calcP2C9()" class="w-full p-2 rounded-lg border text-sm"></div>
+          </div>
+          <div class="bg-slate-900 text-white p-5 rounded-2xl space-y-3">
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>একক প্রতি দত্তাংশ (CM):</span><strong id="bep_cm">২০ ৳</strong></div>
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>সমচ্ছেদ বিন্দু (একক):</span><strong id="bep_units" class="text-amber-400">৩,০০০ একক</strong></div>
+            <div class="p-4 bg-emerald-600 rounded-xl flex justify-between font-bold text-base"><span>সমচ্ছেদ বিক্রয় (টাকায়):</span><span id="bep_taka">১,৫০,০০০ ৳</span></div>
+          </div>
+        </div>
+      `;
+
+    case "p2c10":
+      return header + `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div><label class="text-xs font-bold">প্রত্যাশিত উৎপাদন একক</label><input id="fb_units" type="number" value="8000" oninput="calcP2C10()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">একক প্রতি পরিবর্তনশীল ব্যয় (৳)</label><input id="fb_vc" type="number" value="25" oninput="calcP2C10()" class="w-full p-2 rounded-lg border text-sm"></div>
+            <div><label class="text-xs font-bold">মোট স্থায়ী ব্যয় (৳)</label><input id="fb_fc" type="number" value="100000" oninput="calcP2C10()" class="w-full p-2 rounded-lg border text-sm"></div>
+          </div>
+          <div class="bg-slate-900 text-white p-5 rounded-2xl space-y-3">
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-sm"><span>মোট পরিবর্তনশীল ব্যয়:</span><strong id="fb_tot_vc">২,০০,০০০ ৳</strong></div>
+            <div class="p-4 bg-emerald-600 rounded-xl flex justify-between font-bold text-base"><span>মোট বাজেটকৃত ব্যয়:</span><span id="fb_total">৩,০০,০০০ ৳</span></div>
+            <div class="p-3 bg-slate-800 rounded-xl flex justify-between text-xs text-slate-300"><span>একক প্রতি গড় ব্যয়:</span><strong id="fb_per_unit">৩৭.৫০ ৳</strong></div>
+          </div>
+        </div>
+      `;
+  }
+}
+
+// ==========================================
+// CALCULATOR LOGIC FUNCTIONS FOR ALL 20 CHAPTERS
+// ==========================================
+const fmt = (n) => Number(n || 0).toLocaleString('bn-BD') + ' ৳';
+
+function calcP1C1() {
+  const c = +document.getElementById('eq_c').value || 0;
+  const r = +document.getElementById('eq_r').value || 0;
+  const e = +document.getElementById('eq_e').value || 0;
+  const d = +document.getElementById('eq_d').value || 0;
+  const l = +document.getElementById('eq_l').value || 0;
+  const oe = c + r - e - d;
+  const a = l + oe;
+  document.getElementById('res_oe').textContent = fmt(oe);
+  document.getElementById('res_loe').textContent = fmt(a);
+  document.getElementById('res_a').textContent = fmt(a);
+}
+
+function calcP1C2() {
+  const type = document.getElementById('dc_type').value;
+  const chg = document.getElementById('dc_change').value;
+  const name = document.getElementById('dc_name').value.trim() || 'উক্ত হিসাবটি';
+  const isDebitSide = (type === 'asset' || type === 'expense');
+  const result = (isDebitSide && chg === 'inc') || (!isDebitSide && chg === 'dec') ? 'ডেবিট (Debit)' : 'ক্রেডিট (Credit)';
+  document.getElementById('dc_result').innerHTML = `
+    <p class="text-xs uppercase tracking-wider text-emerald-300">আধুনিক পদ্ধতি অনুযায়ী সিদ্ধান্ত</p>
+    <h4 class="text-2xl font-bold mt-1">${name} <span class="text-amber-300 underline">${result}</span> হবে</h4>
+  `;
+}
+
+function calcP1C3() {
+  const res = (+document.getElementById('br_cash').value || 0) +
+              (+document.getElementById('br_add1').value || 0) +
+              (+document.getElementById('br_add2').value || 0) -
+              (+document.getElementById('br_sub1').value || 0) -
+              (+document.getElementById('br_sub2').value || 0);
+  document.getElementById('br_result').textContent = fmt(res);
+}
+
+function calcP1C4() {
+  const dr = +document.getElementById('tb_dr').value || 0;
+  const cr = +document.getElementById('tb_cr').value || 0;
+  const diff = Math.abs(dr - cr);
+  const box = document.getElementById('tb_res_box');
+  if (diff === 0) {
+    box.className = "p-6 rounded-2xl bg-emerald-800 text-white flex flex-col justify-center";
+    box.innerHTML = `<h4 class="font-bold text-emerald-300 text-lg">✔ রেওয়ামিল মিলে গেছে!</h4><p class="text-sm mt-1">কোনো অনিশ্চিত হিসাবের প্রয়োজন নেই।</p>`;
+  } else {
+    const side = dr < cr ? 'ডেবিট' : 'ক্রেডিট';
+    box.className = "p-6 rounded-2xl bg-amber-900 text-white flex flex-col justify-center";
+    box.innerHTML = `<h4 class="font-bold text-amber-300 text-base">অনিশ্চিত হিসাব প্রয়োজন!</h4><p class="text-sm mt-2">${side} দিকে <strong>${fmt(diff)}</strong> কম আছে। তাই অনিশ্চিত হিসাব <strong>${side} (${fmt(diff)})</strong> হবে।</p>`;
+  }
+}
+
+function calcP1C5() {
+  const items = [
+    { title: "ব্যবসায়িক সত্তা ধারণা (Business Entity Concept)", desc: "মালিক ও ব্যবসায় প্রতিষ্ঠান দুটি আলাদা সত্তা। মালিকের ব্যক্তিগত খরচ কারবারের ব্যয় হিসেবে দেখানো যাবে না।" },
+    { title: "রক্ষণশীলতার নীতি (Conservatism Convention)", desc: "সম্ভাব্য ক্ষতি হিসাবভুক্ত করতে হবে কিন্তু সম্ভাব্য লাভ হিসাবভুক্ত করা যাবে না। তাই কম মূল্যে মজুদ মূল্যায়ন করা হয়।" },
+    { title: "বকেয়া ধারণা (Accrual Concept)", desc: "নগদ অর্থ আদায় বা পরিশোধ হোক বা না হোক, যে হিসাবকালের আয় বা ব্যয় সেই হিসাবকালেই লিপিবদ্ধ করতে হবে।" },
+    { title: "বস্তুনিষ্ঠতা বা গুরুত্বের নীতি (Materiality Convention)", desc: "ক্ষুদ্র মূল্যের দীর্ঘমেয়াদী উপকরণ (যেমন ক্যালকুলেটর, স্ট্যাপলার) সম্পদ না দেখিয়ে মুনাফা জাতীয় ব্যয় দেখানো হয়।" }
+  ];
+  const sel = items[+document.getElementById('gaap_select').value];
+  document.getElementById('gaap_output').innerHTML = `
+    <span class="text-xs text-emerald-400 font-bold">প্রযোজ্য নীতি / ধারণা:</span>
+    <h4 class="text-xl font-bold mt-1">${sel.title}</h4>
+    <p class="text-sm text-slate-300 mt-1.5">ব্যাখ্যা: ${sel.desc}</p>
+  `;
+}
+
+function calcP1C6() {
+  const ar = +document.getElementById('ar_total').value || 0;
+  const oldBad = +document.getElementById('ar_old_bad').value || 0;
+  const newBad = +document.getElementById('ar_new_bad').value || 0;
+  const rate = +document.getElementById('ar_rate').value || 0;
+  const oldProv = +document.getElementById('ar_old_prov').value || 0;
+
+  const netBeforeProv = Math.max(0, ar - newBad);
+  const newProv = Math.round(netBeforeProv * (rate / 100));
+  const totalExp = oldBad + newBad + newProv - oldProv;
+  const finalAr = netBeforeProv - newProv;
+
+  document.getElementById('res_new_prov').textContent = fmt(newProv);
+  document.getElementById('res_bad_exp').textContent = fmt(totalExp);
+  document.getElementById('res_net_ar').textContent = fmt(finalAr);
+}
+
+function calcP1C7() {
+  const dr = +document.getElementById('ws_dr').value || 0;
+  const cr = +document.getElementById('ws_cr').value || 0;
+  const diff = cr - dr;
+  const box = document.getElementById('ws_res');
+  if (diff >= 0) {
+    box.className = "bg-emerald-900 text-white p-6 rounded-2xl flex flex-col justify-center";
+    box.innerHTML = `<span class="text-xs text-emerald-300 font-bold">কার্যপত্র ফলাফল</span><h4 class="text-2xl font-bold mt-1">নিট লাভ: ${fmt(diff)}</h4><p class="text-xs text-slate-200 mt-2">আয় বিবরণীর ডেবিটে এবং আর্থিক অবস্থার ক্রেডিটে বসবে।</p>`;
+  } else {
+    box.className = "bg-rose-900 text-white p-6 rounded-2xl flex flex-col justify-center";
+    box.innerHTML = `<span class="text-xs text-rose-300 font-bold">কার্যপত্র ফলাফল</span><h4 class="text-2xl font-bold mt-1">নিট ক্ষতি: ${fmt(Math.abs(diff))}</h4><p class="text-xs text-slate-200 mt-2">আয় বিবরণীর ক্রেডিটে এবং আর্থিক অবস্থার ডেবিটে বসবে।</p>`;
+  }
+}
+
+function calcP1C8() {
+  const cost = +document.getElementById('dep_cost').value || 0;
+  const sal = +document.getElementById('dep_salvage').value || 0;
+  const life = Math.max(1, +document.getElementById('dep_life').value || 1);
+  const sl = (cost - sal) / life;
+  const rate = (100 / life);
+  const rb = cost * ((rate * 2) / 100);
+  document.getElementById('res_dep_sl').textContent = fmt(Math.round(sl));
+  document.getElementById('res_dep_rate').textContent = rate.toFixed(1) + '%';
+  document.getElementById('res_dep_rb').textContent = fmt(Math.round(rb));
+}
+
+function calcP1C9() {
+  const sales = +document.getElementById('fs_sales').value || 0;
+  const cogs = +document.getElementById('fs_cogs').value || 0;
+  const opex = +document.getElementById('fs_opex').value || 0;
+  const nonop = +document.getElementById('fs_nonop').value || 0;
+  const gp = sales - cogs;
+  const opinc = gp - opex;
+  const np = opinc + nonop;
+  document.getElementById('res_gp').textContent = fmt(gp);
+  document.getElementById('res_opinc').textContent = fmt(opinc);
+  document.getElementById('res_np').textContent = fmt(np);
+}
+
+function calcP1C10() {
+  const open = +document.getElementById('se_open').value || 0;
+  const close = +document.getElementById('se_close').value || 0;
+  const add = +document.getElementById('se_add').value || 0;
+  const draw = +document.getElementById('se_draw').value || 0;
+  const res = (close + draw) - (open + add);
+  document.getElementById('se_res').innerHTML = `
+    <span class="text-xs text-emerald-400 font-bold">একতরফা দাখিলা ফলাফল</span>
+    <h4 class="text-3xl font-bold text-white my-2">${res >= 0 ? 'নিট লাভ' : 'নিট ক্ষতি'}: ${fmt(Math.abs(res))}</h4>
+  `;
+}
+
+function calcP2C1() {
+  const res = (+document.getElementById('np_rec').value || 0) +
+              (+document.getElementById('np_cur_due').value || 0) +
+              (+document.getElementById('np_prev_adv').value || 0) -
+              (+document.getElementById('np_prev_due').value || 0) -
+              (+document.getElementById('np_cur_adv').value || 0);
+  document.getElementById('np_res').textContent = fmt(res);
+}
+
+function calcP2C2() {
+  const amt = +document.getElementById('pt_amt').value || 0;
+  const rate = +document.getElementById('pt_rate').value || 0;
+  const months = +document.getElementById('pt_timing').value || 6;
+  const interest = amt * (rate / 100) * months;
+  document.getElementById('pt_res').textContent = fmt(Math.round(interest));
+  document.getElementById('pt_formula_txt').textContent = `${amt} × ${rate}% × ${months} = ${fmt(Math.round(interest))}`;
+}
+
+function calcP2C3() {
+  const net = (+document.getElementById('cf_op').value || 0) +
+              (+document.getElementById('cf_inv').value || 0) +
+              (+document.getElementById('cf_fin').value || 0);
+  const close = net + (+document.getElementById('cf_open').value || 0);
+  document.getElementById('cf_net').textContent = fmt(net);
+  document.getElementById('cf_close').textContent = fmt(close);
+}
+
+function calcP2C4() {
+  const qty = +document.getElementById('sh_qty').value || 0;
+  const face = +document.getElementById('sh_face').value || 0;
+  const prem = +document.getElementById('sh_prem').value || 0;
+  const cap = qty * face;
+  const premTotal = qty * Math.abs(prem);
+  const bank = qty * (face + prem);
+  document.getElementById('sh_cap').textContent = fmt(cap);
+  document.getElementById('sh_prem_label').textContent = prem >= 0 ? 'শেয়ার অধিহার (ক্রেডিট):' : 'শেয়ার অবহার (ডেবিট):';
+  document.getElementById('sh_prem_val').textContent = fmt(premTotal);
+  document.getElementById('sh_bank').textContent = fmt(bank);
+}
+
+function calcP2C5() {
+  const open = +document.getElementById('re_open').value || 0;
+  const prof = +document.getElementById('re_profit').value || 0;
+  const cap = +document.getElementById('re_cap').value || 0;
+  const rate = +document.getElementById('re_div_rate').value || 0;
+  const div = cap * (rate / 100);
+  const close = open + prof - div;
+  document.getElementById('re_div').textContent = fmt(div);
+  document.getElementById('re_close').textContent = fmt(close);
+}
+
+function calcP2C6() {
+  const ca = +document.getElementById('ra_ca').value || 0;
+  const inv = +document.getElementById('ra_inv').value || 0;
+  const cl = Math.max(1, +document.getElementById('ra_cl').value || 1);
+  const cr = (ca / cl).toFixed(2);
+  const qr = ((ca - inv) / cl).toFixed(2);
+  document.getElementById('ra_cr').textContent = `${cr} : 1`;
+  document.getElementById('ra_qr').textContent = `${qr} : 1`;
+  document.getElementById('ra_comment').textContent = cr >= 2 && qr >= 1
+    ? "মন্তব্য: আদর্শ মান অনুযায়ী প্রতিষ্ঠানের তারল্য অবস্থা অত্যন্ত ভালো।"
+    : "মন্তব্য: আদর্শ মানের তুলনায় চলতি সম্পদ বা নগদ তারল্য কিছুটা কম।";
+}
+
+function calcP2C7() {
+  const rm = +document.getElementById('cs_rm').value || 0;
+  const dl = +document.getElementById('cs_dl').value || 0;
+  const foh = +document.getElementById('cs_foh').value || 0;
+  const op = +document.getElementById('cs_op').value || 0;
+  const prime = rm + dl;
+  const fact = prime + foh;
+  const total = fact + op;
+  document.getElementById('cs_prime').textContent = fmt(prime);
+  document.getElementById('cs_fact').textContent = fmt(fact);
+  document.getElementById('cs_total').textContent = fmt(total);
+}
+
+function calcP2C8() {
+  const q1 = +document.getElementById('inv_q1').value || 0;
+  const p1 = +document.getElementById('inv_p1').value || 0;
+  const q2 = +document.getElementById('inv_q2').value || 0;
+  const p2 = +document.getElementById('inv_p2').value || 0;
+  const issue = +document.getElementById('inv_issue').value || 0;
+
+  const totQ = q1 + q2;
+  const remQ = Math.max(0, totQ - issue);
+  // FIFO: remaining comes from latest batch first
+  const fromQ2 = Math.min(remQ, q2);
+  const fromQ1 = Math.max(0, remQ - fromQ2);
+  const fifoVal = (fromQ2 * p2) + (fromQ1 * p1);
+
+  const avgPrice = totQ > 0 ? ((q1 * p1) + (q2 * p2)) / totQ : 0;
+  const wavgVal = Math.round(remQ * avgPrice);
+
+  document.getElementById('inv_rem_q').textContent = `${remQ} একক`;
+  document.getElementById('inv_fifo').textContent = fmt(fifoVal);
+  document.getElementById('inv_wavg').textContent = fmt(wavgVal);
+}
+
+function calcP2C9() {
+  const fc = +document.getElementById('bep_fc').value || 0;
+  const sp = +document.getElementById('bep_sp').value || 0;
+  const vc = +document.getElementById('bep_vc').value || 0;
+  const cm = Math.max(1, sp - vc);
+  const units = Math.ceil(fc / cm);
+  const taka = units * sp;
+  document.getElementById('bep_cm').textContent = fmt(cm);
+  document.getElementById('bep_units').textContent = `${units.toLocaleString('bn-BD')} একক`;
+  document.getElementById('bep_taka').textContent = fmt(taka);
+}
+
+function calcP2C10() {
+  const units = Math.max(1, +document.getElementById('fb_units').value || 0);
+  const vc = +document.getElementById('fb_vc').value || 0;
+  const fc = +document.getElementById('fb_fc').value || 0;
+  const totVc = units * vc;
+  const total = totVc + fc;
+  const perUnit = (total / units).toFixed(2);
+  document.getElementById('fb_tot_vc').textContent = fmt(totVc);
+  document.getElementById('fb_total').textContent = fmt(total);
+  document.getElementById('fb_per_unit').textContent = `${perUnit} ৳`;
+}
+
+// ==========================================
+// UTILITY: TOAST NOTIFICATION
+// ==========================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.remove('hidden');
+  t.classList.add('flex');
+  setTimeout(() => {
+    t.classList.add('hidden');
+    t.classList.remove('flex');
+  }, 2800);
+}
+</script>
+</body>
+</html>
